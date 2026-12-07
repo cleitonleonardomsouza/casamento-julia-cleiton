@@ -363,7 +363,6 @@ footer p { margin: 0; }
         <button class="btn" type="submit">Enviar confirmação</button>
         <div id="rsvpOk" class="ok" hidden></div>
       </form>
-      <p class="fine">No site final, as respostas vão direto para uma planilha do Google dos noivos.</p>
     </div>
   </div>
 </section>
@@ -430,6 +429,25 @@ footer p { margin: 0; }
   </div>
 </section>
 
+<dialog id="quem">
+  <form class="dlg" id="quemForm" novalidate>
+    <p class="kicker">Presente</p>
+    <h3 id="quemTitle"></h3>
+    <p id="quemValue" style="margin:0;font-size:1.4rem;font-weight:600;color:var(--red)"></p>
+    <label for="q-nome" style="text-align:left">Seu nome
+      <input id="q-nome" autocomplete="name" placeholder="Para sabermos quem nos presenteou">
+    </label>
+    <label for="q-recado" style="text-align:left">Um recado para os noivos (opcional)
+      <textarea id="q-recado" rows="3" maxlength="500" placeholder="Escreva com carinho"></textarea>
+    </label>
+    <div id="quemErro" class="ok" hidden>Escreva seu nome para continuar.</div>
+    <div class="actions">
+      <button class="btn" type="submit" id="quemBtn">Continuar</button>
+      <button class="btn ghost" type="button" id="quemFechar">Fechar</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="pix">
   <div class="dlg">
     <p class="kicker">Presente via Pix</p>
@@ -455,6 +473,8 @@ footer p { margin: 0; }
 <script>
 const CONFIG = {
   dataHora: "2027-08-21T16:30:00-03:00",       // cerimônia 16h30
+  // Endereço do "App da Web" da planilha do Google (Apps Script). Vazio = nada é salvo.
+  planilha: "https://script.google.com/macros/s/AKfycbzg8Km-Xb9I2YumR_o7SHgY_qnSV0aeZJpMfRsuMaY0y_AmuA1ZrVtxgxahEoa1-4FE/exec",
   pixChave: "cleitonsouza1908@outlook.com",
   pixNome: "JULIA E CLEITON",                   // até 25 letras, sem acento
   pixCidade: "BELO HORIZONTE",                  // até 15 letras, sem acento
@@ -519,7 +539,15 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* RSVP (na prévia não envia nada) */
+/* Envio para a planilha do Google */
+function enviar(dados) {
+  if (!CONFIG.planilha) return Promise.resolve(false);
+  return fetch(CONFIG.planilha, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) })
+    .then(() => true, () => false);
+}
+const aviso = CONFIG.planilha ? "" : " (Prévia: nada foi enviado ainda.)";
+
+/* RSVP */
 document.getElementById("r-qtd").addEventListener("change", e => {
   document.getElementById("acompWrap").hidden = e.target.value === "0";
 });
@@ -530,9 +558,19 @@ document.getElementById("rsvpForm").addEventListener("submit", e => {
   const primeiro = nome.value.trim().split(" ")[0];
   ok.hidden = false;
   if (!primeiro) { ok.textContent = "Escreva seu nome para confirmar."; nome.focus(); return; }
-  ok.textContent = document.getElementById("r-sim").checked
-    ? `Obrigado, ${primeiro}! Sua presença está confirmada. (Prévia: nada foi enviado ainda.)`
-    : `Que pena, ${primeiro}. Obrigado por avisar. (Prévia: nada foi enviado ainda.)`;
+  const vai = document.getElementById("r-sim").checked;
+  const qtd = document.getElementById("r-qtd").value;
+  const btn = e.target.querySelector("button[type=submit]");
+  btn.disabled = true;
+  ok.textContent = "Enviando...";
+  enviar({ tipo: "presenca", nome: nome.value.trim(), vai: vai ? "sim" : "nao", qtd,
+    acompanhantes: qtd === "0" ? "" : document.getElementById("r-acomp").value.trim().split("\n").filter(Boolean).join(", "),
+    tel: document.getElementById("r-tel").value.trim() }).then(() => {
+    btn.disabled = false;
+    ok.textContent = vai
+      ? `Obrigado, ${primeiro}! Sua presença está confirmada.${aviso}`
+      : `Que pena, ${primeiro}. Obrigado por avisar.${aviso}`;
+  });
 });
 
 /* Mural de recados */
@@ -545,7 +583,11 @@ function addNote(r, first) {
   n.querySelector(".who").textContent = r.nome;
   first ? wall.prepend(n) : wall.appendChild(n);
 }
-RECADOS.forEach(r => addNote(r));
+if (CONFIG.planilha) {
+  fetch(CONFIG.planilha).then(r => r.json()).then(lista => { wall.innerHTML = ""; lista.forEach(r => addNote(r)); }).catch(() => {});
+} else {
+  RECADOS.forEach(r => addNote(r));
+}
 document.getElementById("msgForm").addEventListener("submit", e => {
   e.preventDefault();
   const nome = document.getElementById("m-nome"), texto = document.getElementById("m-texto");
@@ -553,7 +595,8 @@ document.getElementById("msgForm").addEventListener("submit", e => {
   ok.hidden = false;
   if (!nome.value.trim() || !texto.value.trim()) { ok.textContent = "Escreva seu nome e o recado."; (nome.value.trim() ? texto : nome).focus(); return; }
   addNote({ nome: nome.value.trim(), texto: texto.value.trim() }, true);
-  ok.textContent = "Recado colocado no mural. Obrigado! (Prévia: ele some quando a página recarrega.)";
+  enviar({ tipo: "recado", nome: nome.value.trim(), texto: texto.value.trim() });
+  ok.textContent = CONFIG.planilha ? "Recado colocado no mural. Obrigado!" : "Recado colocado no mural. Obrigado! (Prévia: ele some quando a página recarrega.)";
   texto.value = "";
 });
 
@@ -627,6 +670,35 @@ const ICONES = {
   panelas: '<path d="M8 30h36v14c0 5-4 8-9 8H17c-5 0-9-3-9-8z"/><path d="M44 34h12M6 30h42M18 30c0-6 4-9 8-9s8 3 8 9M26 21v-3"/>'
 };
 
+/* Antes do pagamento: quem está presenteando (vai para a planilha) */
+const quem = document.getElementById("quem");
+let presenteAtual = null;
+function perguntarQuem(nome, valor, forma, link) {
+  presenteAtual = { nome, valor, forma, link };
+  document.getElementById("quemTitle").textContent = nome;
+  document.getElementById("quemValue").textContent = brl(valor);
+  document.getElementById("quemBtn").textContent = forma === "cartao" ? "Continuar para o cartão" : "Continuar para o Pix";
+  document.getElementById("q-nome").value = localStorage.getItem("convidado") || "";
+  document.getElementById("q-recado").value = "";
+  document.getElementById("quemErro").hidden = true;
+  quem.showModal();
+}
+document.getElementById("quemFechar").onclick = () => quem.close();
+document.getElementById("q-nome").addEventListener("input", () => { document.getElementById("quemErro").hidden = true; });
+quem.addEventListener("click", e => { if (e.target === quem) quem.close(); });
+document.getElementById("quemForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const nomeEl = document.getElementById("q-nome");
+  const nome = nomeEl.value.trim();
+  if (!nome) { document.getElementById("quemErro").hidden = false; nomeEl.focus(); return; }
+  try { localStorage.setItem("convidado", nome); } catch (_) {}
+  const p = presenteAtual;
+  enviar({ tipo: "presente", nome, presente: p.nome, valor: p.valor, forma: p.forma, recado: document.getElementById("q-recado").value.trim() });
+  quem.close();
+  if (p.forma === "cartao") window.open(p.link, "_blank", "noopener");
+  else abrirPix(p.nome, p.valor);
+});
+
 function criarSelo(c, comFoto) {
   const card = document.createElement("article");
   card.className = "gift stamp";
@@ -641,9 +713,9 @@ function criarSelo(c, comFoto) {
   card.querySelector(".price").textContent = brl(c.valor);
   card.querySelector(".name").textContent = c.nome;
   card.querySelector(".desc").textContent = c.desc;
-  card.querySelector(".main").onclick = () => abrirPix(c.nome, c.valor);
+  card.querySelector(".main").onclick = () => perguntarQuem(c.nome, c.valor, "pix");
   const bc = card.querySelector(".card");
-  if (c.cartao) { bc.textContent = "Cartão"; bc.href = c.cartao; }
+  if (c.cartao) { bc.textContent = "Cartão"; bc.href = c.cartao; bc.onclick = ev => { ev.preventDefault(); perguntarQuem(c.nome, c.valor, "cartao", c.cartao); }; }
   else { bc.textContent = "Cartão em breve"; bc.setAttribute("aria-disabled", "true"); }
   return card;
 }
@@ -653,7 +725,7 @@ document.getElementById("freeBtn").onclick = () => {
   const inp = document.getElementById("f-valor");
   const v = parseFloat(inp.value);
   if (!v || v < 1) { inp.focus(); inp.placeholder = "Digite um valor"; return; }
-  abrirPix("Presente livre", Math.round(v * 100) / 100);
+  perguntarQuem("Presente livre", Math.round(v * 100) / 100, "pix");
 };
 </script>
 </body>
