@@ -231,7 +231,7 @@ footer p { margin: 0; }
       <p class="kicker">Uma carta de amor de</p>
       <h1>Julia <span>e</span> Cleiton</h1>
       <p class="when">21 · 08 · 2027</p>
-      <p class="where">Vamos nos casar em Belo Horizonte!</p>
+      <p class="where">Vamos nos casar!</p>
       <div class="countdown" aria-live="off">
         <div><b id="cd-d">000</b><span>dias</span></div>
         <div><b id="cd-h">00</b><span>horas</span></div>
@@ -477,12 +477,13 @@ const CONFIG = {
     { nome: "Ferro de passar", desc: "Roupa alinhada", valor: 150, icone: "ferro", cartao: "" },
     { nome: "Sanduicheira", desc: "Lanche da noite", valor: 130, icone: "sanduicheira", cartao: "" },
     { nome: "Ventilador", desc: "Para o verão de BH", valor: 250, icone: "ventilador", cartao: "" },
-    { nome: "Geladeira", desc: "O coração da cozinha", valor: 3500, icone: "geladeira", cartao: "" },
+    { nome: "Kit de potes", desc: "Para a cozinha organizada", valor: 100, icone: "potes", cartao: "" },
     { nome: "Máquina de lavar", desc: "Uma ajuda enorme na rotina", valor: 2800, icone: "lavar", cartao: "" },
     { nome: "Jogo de cama de casal", desc: "Colcha e fronhas", valor: 320, icone: "cama", cartao: "" },
     { nome: "Kit de facas", desc: "Para o chef da casa", valor: 220, icone: "facas", cartao: "" },
     { nome: "Chaleira elétrica", desc: "Chá nas noites frias", valor: 160, icone: "chaleira", cartao: "" },
-    { nome: "Tábua de frios", desc: "Para receber os amigos", valor: 140, icone: "tabua", cartao: "" }
+    { nome: "Tábua de frios", desc: "Para receber os amigos", valor: 140, icone: "tabua", cartao: "" },
+    { nome: "Torradeira", desc: "Pão quentinho no café", valor: 180, icone: "torradeira", cartao: "" }
   ],
   // cartao: cole aqui o "link de pagamento" do Mercado Pago de cada cota
   cotas: [
@@ -599,6 +600,8 @@ document.getElementById("copyBtn").onclick = function () {
 };
 
 const ICONES = {
+  potes: '<rect x="8" y="30" width="22" height="22" rx="3"/><path d="M6 30h26M14 26h10"/><rect x="34" y="20" width="22" height="32" rx="3"/><path d="M32 20h26M40 16h10M34 34h22"/>',
+  torradeira: '<path d="M10 50V30c0-8 6-14 14-14h16c8 0 14 6 14 14v20z"/><path d="M22 16c0-4 2-6 4-6h4c2 0 4 2 4 6M34 16c0-4 2-6 4-6h2c2 0 3 2 3 6"/><path d="M54 32h4v10h-4M8 54h48M20 40h12"/><circle cx="44" cy="40" r="2"/>',
   airfryer: '<rect x="16" y="10" width="32" height="44" rx="10"/><rect x="21" y="30" width="22" height="16" rx="3"/><path d="M27 38h10M24 18h16"/><circle cx="32" cy="23" r="1.5"/>',
   liquidificador: '<path d="M22 8h20l-3 30H25z"/><path d="M42 14h4v14h-5M24 18h16M20 38h24l2 16H18z"/><circle cx="32" cy="46" r="2"/>',
   batedeira: '<path d="M14 26c0-8 8-14 18-14h12c4 0 6 3 6 6v6H14z"/><path d="M44 24v28M20 54h30M30 26v8M26 34h8l-2 8h-4z"/>',
