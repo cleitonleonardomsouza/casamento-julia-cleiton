@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Casamento de Júlia e Cleiton, 21 de agosto de 2027, Belo Horizonte.">
+<link rel="icon" type="image/png" href="img/andorinha-logo.png">
+<title>Júlia &amp; Cleiton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: álbum de recortes. Faixas azul-claras alternam com papel bege; fotos como polaroides com fita; detalhes em vermelho. Visual único, sem modo escuro. */
+:root {
+  --blue: #a9bfca;
+  --blue-deep: #8ea9b6;
+  --beige: #f1eddf;
+  --paper: #fbf8ef;
+  --red: #7b1a1a;
+  --ink: #2b3640;
+  --muted: #5b6770;
+  --line: #d9d2bd;
+  --sample-bg: #fff1c9;
+  --sample-fg: #6b4e12;
+  --script: "Mrs Saint Delafield", "Snell Roundhand", "Apple Chancery", cursive;
+  --serif: "EB Garamond", "Garamond", "Times New Roman", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--beige); color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--blue); }
+a { color: var(--red); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 720px; }
+h1, h2, h3 { font-weight: 400; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--script); font-size: clamp(3.4rem, 11vw, 5rem); line-height: 1; color: var(--red); padding-top: .2em; }
+.kicker { font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0; font-weight: 500; }
+.sample { display: inline-block; background: var(--sample-bg); color: var(--sample-fg); font: 600 .62rem/1.5 var(--serif); letter-spacing: .1em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 3px; vertical-align: middle; }
+.fine { font-size: .95rem; color: var(--muted); margin: .7rem 0 0; }
+.preview-bar { background: var(--sample-bg); color: var(--sample-fg); font-size: .85rem; text-align: center; padding-block: .45rem; }
+
+section { padding-block: 4.5rem; position: relative; }
+.blue { background: var(--blue); }
+.stripes { background: repeating-linear-gradient(90deg, var(--blue) 0 14px, var(--beige) 14px 30px); }
+.head { text-align: center; margin-bottom: 2.4rem; }
+
+/* Estrela vermelha desenhada à mão */
+.star { position: absolute; width: 42px; height: 42px; color: var(--red); pointer-events: none; }
+.star svg { width: 100%; height: 100%; display: block; }
+
+/* Polaroide com fita */
+.polaroid { background: #fffdf7; padding: 10px 10px 34px; box-shadow: 0 6px 18px rgb(43 54 64 / .18); position: relative; margin: 0; max-width: 100%; }
+.polaroid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--script); font-size: 1.6rem; color: var(--ink); line-height: 1.2; }
+.polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgb(241 237 223 / .8); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+
+/* Navegação */
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--blue); border-bottom: 1px solid rgb(43 54 64 / .12); }
+nav.top .wrap { display: flex; gap: 1.3rem; overflow-x: auto; padding-block: .6rem; scrollbar-width: none; align-items: center; }
+nav.top a { color: var(--ink); text-decoration: none; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+nav.top a:hover { color: var(--red); }
+nav.top .logo { margin-right: auto; display: flex; align-items: center; gap: .4rem; font: 2rem/1 var(--script); letter-spacing: 0; text-transform: none; color: var(--red); }
+nav.top .logo img { width: 40px; height: auto; }
+
+/* Início */
+.hero { background: var(--blue); padding-block: 2.6rem 4.5rem; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: center; }
+.hero .intro { text-align: center; position: relative; }
+.hero .logo-big { width: 170px; height: auto; margin: 0 auto .4rem; display: block; }
+.hero h1 { font-family: var(--script); font-size: clamp(4.4rem, 17vw, 7.4rem); line-height: .95; color: var(--red); padding-top: .15em; }
+.hero h1 span { display: block; font-size: .5em; color: var(--ink); line-height: 1.1; }
+.hero .when { font-size: 1.15rem; letter-spacing: .3em; text-transform: uppercase; margin: 1.2rem 0 .3rem; }
+.hero .where { font-style: italic; color: var(--ink); margin: 0; }
+.hero .photo { position: relative; justify-self: center; width: min(400px, 92%); transform: rotate(3deg); }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; max-width: 380px; margin: 1.8rem auto 0; }
+.countdown div { background: var(--beige); padding: .55rem .2rem .4rem; box-shadow: 0 2px 6px rgb(43 54 64 / .1); }
+.countdown b { display: block; font: 500 1.9rem/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; color: var(--red); }
+.countdown span { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 500 .82rem/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; padding: 1rem 1.5rem; border: 1px solid var(--red); background: var(--red); color: var(--beige); text-decoration: none; cursor: pointer; border-radius: 2px; }
+.btn.ghost { background: transparent; color: var(--red); }
+.hero .actions { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
+
+/* Cartão de data (save the date) */
+.save { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+.ticket { background: var(--red); color: var(--beige); padding: 2.2rem 1.8rem; text-align: center; transform: rotate(-2deg); box-shadow: 0 8px 20px rgb(43 54 64 / .2); position: relative; }
+.ticket .date { font-size: 2rem; letter-spacing: .08em; line-height: 1.2; }
+.ticket .sep { width: 60px; height: 1px; background: currentColor; opacity: .6; margin: 1rem auto; }
+.ticket p { margin: .2rem 0; }
+.ticket .mono { font: 3.2rem/1 var(--script); margin-top: .8rem; }
+.save .letter { text-align: center; }
+.save .letter h3 { font-family: var(--script); font-size: 3.2rem; color: var(--red); line-height: 1.1; }
+.save .letter p { margin: .8rem auto 0; max-width: 36ch; }
+
+/* História */
+.story { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; }
+.story .text p { margin: 0 0 1rem; }
+.story .pics { position: relative; min-height: 420px; }
+.story .pics .polaroid { position: absolute; width: 58%; }
+.story .pics .p1 { left: 0; top: 0; transform: rotate(-5deg); }
+.story .pics .p2 { right: 0; top: 90px; transform: rotate(4deg); }
+.story h2 { text-align: left; }
+
+/* Sobre o casamento */
+.about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; text-align: center; }
+.about .item svg { width: 46px; height: 46px; color: var(--red); }
+.about h3 { font-family: var(--script); font-size: 2.6rem; color: var(--red); line-height: 1.1; margin-top: .3rem; }
+.about p { margin: .4rem 0 0; }
+.mapbox { margin-top: 2.6rem; background: var(--paper); border: 1px solid var(--line); padding: 1.4rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+.mapbox p { margin: 0; }
+
+/* Galeria */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2rem 1.6rem; }
+.gallery .polaroid:nth-child(odd) { transform: rotate(-2.5deg); }
+.gallery .polaroid:nth-child(even) { transform: rotate(2deg); }
+.gallery .polaroid:nth-child(3n) { transform: rotate(-1deg); }
+
+/* RSVP */
+.card { background: var(--paper); padding: 2rem clamp(1.2rem, 4vw, 2.2rem); box-shadow: 0 8px 24px rgb(43 54 64 / .15); }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+input, select, textarea { font: 400 1.05rem var(--serif); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 2px; padding: .75rem .85rem; width: 100%; letter-spacing: 0; text-transform: none; }
+.choice { display: flex; gap: .6rem; flex-wrap: wrap; }
+.choice label { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); padding: .55rem .9rem; cursor: pointer; font-size: 1.02rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: #fff; }
+.choice input { width: auto; accent-color: var(--red); }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.ok { background: var(--beige); border-left: 3px solid var(--red); padding: .9rem 1rem; }
+
+/* Presentes */
+.jump { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.group { font-family: var(--script); font-size: 3rem; color: var(--red); text-align: center; margin: 3rem 0 1rem; line-height: 1.1; scroll-margin-top: 4.5rem; }
+#casa { margin-top: 0; }
+.gifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.2rem; }
+.gifts.casa { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .9rem; }
+@media (min-width: 900px) { .gifts.casa { grid-template-columns: repeat(6, 1fr); } .gifts.lua { grid-template-columns: repeat(3, 1fr); } }
+.stamp { padding: 8px; background: radial-gradient(circle, transparent 4px, var(--paper) 4.5px) -6px -6px / 12px 12px; filter: drop-shadow(0 1px 2px rgb(43 54 64 / .2)); }
+.stamp-in { height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; gap: .3rem; padding: .9rem .85rem .85rem; background: var(--paper); outline: 1px solid var(--line); outline-offset: -5px; }
+.stamp-in .top { display: flex; justify-content: flex-end; }
+.stamp-in .price { font: 600 1.35rem/1 var(--serif); color: var(--red); font-variant-numeric: lining-nums; }
+.stamp-in .pic { display: grid; place-items: center; aspect-ratio: 16/10; background: var(--beige); color: var(--ink); }
+.stamp-in .pic svg { width: 44%; height: auto; }
+.stamp-in .name { font: 500 1.15rem/1.2 var(--serif); margin-top: .35rem; }
+.stamp-in .desc { font-size: .9rem; color: var(--muted); margin: .1rem 0 0; }
+.stamp-in .pay { display: grid; gap: .35rem; margin-top: .7rem; }
+.stamp-in .pay button, .stamp-in .pay a { font: 500 .72rem/1 var(--serif); letter-spacing: .16em; text-transform: uppercase; padding: .7rem .4rem; border: 1px solid var(--red); background: transparent; color: var(--red); cursor: pointer; text-align: center; text-decoration: none; }
+.stamp-in .pay button.main { background: var(--red); color: var(--beige); }
+.stamp-in .pay a[aria-disabled] { opacity: .45; pointer-events: none; border-color: var(--muted); color: var(--muted); }
+.lua .stamp-in { background: var(--red); outline-color: rgb(241 237 223 / .5); color: var(--beige); }
+.lua .stamp-in .price, .lua .stamp-in .desc { color: var(--beige); }
+.lua .stamp-in .desc { opacity: .8; }
+.lua .stamp-in .pay button.main { background: var(--beige); color: var(--red); border-color: var(--beige); }
+.lua .stamp-in .pay a { border-color: rgb(241 237 223 / .6); color: var(--beige); }
+.lua .stamp-in .pay a[aria-disabled] { color: var(--beige); border-color: var(--beige); }
+.free { display: flex; gap: .6rem; flex-wrap: wrap; align-items: end; margin-top: 2rem; background: var(--paper); padding: 1.2rem; }
+.free label { flex: 1 1 180px; }
+
+/* Recados */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.4rem; margin-bottom: 2.6rem; }
+.note { background: var(--paper); padding: 1.3rem 1.2rem 1rem; box-shadow: 0 4px 12px rgb(43 54 64 / .14); position: relative; }
+.note:nth-child(3n+1) { transform: rotate(-1.5deg); }
+.note:nth-child(3n+2) { transform: rotate(1deg); }
+.note::after { content: ""; position: absolute; top: 10px; right: 10px; width: 34px; height: 40px; border: 1px dashed var(--red); opacity: .5; }
+.note p { margin: 0 2.6rem .8rem 0; font-style: italic; }
+.note .who { font: 1.9rem/1 var(--script); color: var(--red); }
+
+/* Dúvidas */
+.faq details { border-bottom: 1px solid rgb(43 54 64 / .2); padding: .9rem 0; }
+.faq summary { cursor: pointer; font-size: 1.1rem; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::after { content: "+"; color: var(--red); font-size: 1.4rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq p { margin: .5rem 0 0; color: var(--ink); }
+
+/* Pix */
+dialog { border: none; padding: 0; max-width: min(420px, calc(100vw - 32px)); width: 100%; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgb(43 54 64 / .6); }
+.dlg { padding: 1.6rem; display: grid; gap: .8rem; text-align: center; }
+.dlg h3 { font: 2.6rem/1.1 var(--script); color: var(--red); }
+.qr { background: #fff; padding: 12px; width: 224px; height: 224px; margin: 0 auto; }
+.qr img, .qr canvas { display: block; width: 200px; height: 200px; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: .72rem; word-break: break-all; background: #fff; border: 1px solid var(--line); padding: .6rem; text-align: left; max-height: 5.5rem; overflow: auto; user-select: all; }
+.dlg .actions { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+
+footer { background: var(--blue); text-align: center; padding-block: 3rem 3.5rem; }
+footer img { width: 120px; height: auto; }
+footer .names { font: 3.4rem/1 var(--script); color: var(--red); margin: .2rem 0 .4rem; padding-top: .15em; }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  body { font-size: 18px; }
+  .hero .wrap, .save, .story { grid-template-columns: 1fr; }
+  .hero .photo { width: 78%; margin-top: .5rem; }
+  .story .pics { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .story .pics .polaroid { position: relative; width: auto; top: auto; left: auto; right: auto; }
+  .story h2 { text-align: center; }
+  .about { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; }
+  .polaroid { padding: 7px 7px 26px; }
+  .polaroid figcaption { font-size: 1.25rem; }
+  .mapbox { grid-template-columns: 1fr; }
+  .star { width: 30px; height: 30px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="estrela" viewBox="0 0 100 100"><path fill="currentColor" d="M52 2 L58 38 L80 14 L64 44 L98 52 L62 58 L76 88 L54 64 L46 98 L42 62 L16 84 L36 56 L2 46 L38 42 L20 12 L46 36 Z"/></symbol>
+</svg>
+
+<div class="preview-bar">Prévia do site. O que está marcado <span class="sample">exemplo</span> ainda vai ser trocado.</div>
+
+<nav class="top" aria-label="Seções">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="img/andorinha-logo.png" alt="">J &amp; C</a>
+    <a href="#historia">Nossa história</a>
+    <a href="#casamento">O casamento</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#rsvp">Presença</a>
+    <a href="#presentes">Presentes</a>
+    <a href="#recados">Recados</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="intro">
+      <img class="logo-big" src="img/andorinha-logo.png" alt="Andorinha levando uma carta no bico">
+      <p class="kicker">Uma carta de amor de</p>
+      <h1>Julia <span>e</span> Cleiton</h1>
+      <p class="when">21 · 08 · 2027</p>
+      <p class="where">Vamos nos casar em Belo Horizonte!</p>
+      <div class="countdown" aria-live="off">
+        <div><b id="cd-d">000</b><span>dias</span></div>
+        <div><b id="cd-h">00</b><span>horas</span></div>
+        <div><b id="cd-m">00</b><span>min</span></div>
+        <div><b id="cd-s">00</b><span>seg</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#rsvp">Confirmar presença</a>
+        <a class="btn ghost" href="#presentes">Presentes</a>
+      </div>
+    </div>
+    <figure class="polaroid photo">
+      <img src="img/fotos/abraco.webp" alt="Júlia e Cleiton abraçados">
+      <figcaption>nós dois</figcaption>
+      <span class="star" style="right:-18px;bottom:20px"><svg><use href="#estrela"/></svg></span>
+    </figure>
+  </div>
+</header>
+
+<section id="data">
+  <div class="wrap save">
+    <div class="ticket">
+      <p class="kicker" style="color:inherit;opacity:.8">Reserve a data</p>
+      <div class="sep"></div>
+      <p class="date">21 de agosto<br>de 2027</p>
+      <p>Sábado, às 16h30</p>
+      <div class="sep"></div>
+      <p>Jardim Odhara<br>Pampulha, Belo Horizonte</p>
+      <p class="mono">J &amp; C</p>
+    </div>
+    <div class="letter">
+      <h3>Escrevi uma carta de amor guiado pelas estrelas</h3>
+      <p>Depois de tantos encontros, viagens e risadas, chegou a hora de dizer sim. E queremos você lá, perto da gente, nesse dia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blue" id="historia">
+  <span class="star" style="left:6%;top:40px"><svg><use href="#estrela"/></svg></span>
+  <div class="wrap story">
+    <div class="text">
+      <h2>Nossa história</h2>
+      <p class="kicker" style="margin:.4rem 0 1.2rem">Era uma vez...</p>
+      <p>uma menina aventureira que jurou fugir do amor e um menino de coração gentil, que preferia um bom filme a qualquer aventura.</p>
+      <p>Aos 14 anos, começaram a conversar e nunca mais pararam. Nove anos, muitos filmes e incontáveis passeios na Praça da Liberdade depois, a conversa continua, e agora ganha um novo capítulo.</p>
+      <p><em>E eles viverão curiosos para sempre.</em></p>
+    </div>
+    <div class="pics">
+      <figure class="polaroid p1"><img src="img/fotos/selfie.webp" alt="Júlia e Cleiton numa selfie"><figcaption>bom dia</figcaption></figure>
+      <figure class="polaroid p2"><img src="img/fotos/noite.webp" alt="Julia e Cleiton abraçados num bar à noite"><figcaption>nossas noites</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="casamento">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">O grande dia</p>
+      <h2>Sobre o casamento</h2>
+    </div>
+    <div class="about">
+      <div class="item">
+        <svg><use href="#estrela"/></svg>
+        <h3>A cerimônia</h3>
+        <p>Sábado, 21 de agosto de 2027, às 16h30, no Jardim Odhara, na Pampulha.</p>
+      </div>
+      <div class="item">
+        <svg><use href="#estrela"/></svg>
+        <h3>A festa</h3>
+        <p>A partir das 17h30, a celebração continua no mesmo lugar, com música, brindes e muita dança.</p>
+      </div>
+      <div class="item">
+        <svg><use href="#estrela"/></svg>
+        <h3>Traje</h3>
+        <p>Esporte fino. Agosto em BH costuma esfriar à noite, então leve um casaco.</p>
+      </div>
+    </div>
+    <div class="mapbox">
+      <!-- No site publicado, entra aqui o mapa do Google embutido (iframe). -->
+      <p><strong>Jardim Odhara</strong><br>R. Cláudio Joaquim Antunes, 195, Braúnas, Belo Horizonte, MG, 31370-360</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Jardim+Odhara+R.+Cl%C3%A1udio+Joaquim+Antunes+195+Belo+Horizonte" target="_blank" rel="noopener">Ver no mapa</a>
+    </div>
+  </div>
+</section>
+
+<section class="blue" id="fotos">
+  <span class="star" style="right:7%;top:56px"><svg><use href="#estrela"/></svg></span>
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Galeria</p>
+      <h2>Nossos momentos</h2>
+    </div>
+    <div class="gallery">
+      <figure class="polaroid"><img src="img/fotos/selfie.webp" alt="Selfie juntos" loading="lazy"><figcaption>bom dia</figcaption></figure>
+      <figure class="polaroid"><img src="img/fotos/noite.webp" alt="Juntos num bar" loading="lazy"><figcaption>sábado à noite</figcaption></figure>
+      <figure class="polaroid"><img src="img/fotos/pb.webp" alt="Foto em preto e branco rindo" loading="lazy"><figcaption>risadas</figcaption></figure>
+      <figure class="polaroid"><img src="img/fotos/abraco.webp" alt="Abraço apertado" loading="lazy"><figcaption>abraço</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="stripes" id="rsvp">
+  <div class="wrap narrow">
+    <div class="card">
+      <div class="head" style="margin-bottom:1.6rem">
+        <p class="kicker">Confirmação de presença</p>
+        <h2>Você vem?</h2>
+        <p class="fine">Por favor, confirme até <strong>22 de julho de 2027</strong>.</p>
+      </div>
+      <form id="rsvpForm" novalidate>
+        <label for="r-nome">Nome completo
+          <input id="r-nome" name="nome" required autocomplete="name" placeholder="Seu nome">
+        </label>
+        <div class="choice" role="radiogroup" aria-label="Presença">
+          <label><input type="radio" id="r-sim" name="vai" value="sim" checked> Sim, estarei lá</label>
+          <label><input type="radio" id="r-nao" name="vai" value="nao"> Não poderei ir</label>
+        </div>
+        <div class="row2">
+          <label for="r-qtd">Acompanhantes, além de você
+            <select id="r-qtd" name="qtd"><option value="0">Só eu</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+          </label>
+          <label for="r-tel">WhatsApp
+            <input id="r-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 90000-0000">
+          </label>
+        </div>
+        <label for="r-acomp" id="acompWrap" hidden>Nome de cada acompanhante
+          <textarea id="r-acomp" name="acompanhantes" rows="3" placeholder="Um nome por linha"></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar confirmação</button>
+        <div id="rsvpOk" class="ok" hidden></div>
+      </form>
+      <p class="fine">No site final, as respostas vão direto para uma planilha do Google dos noivos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blue" id="presentes">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Lista de presentes <span class="sample">valores de exemplo</span></p>
+      <h2>Presentes</h2>
+      <p class="fine" style="color:var(--ink)">Sua presença é o nosso maior presente. Se quiser nos mimar, escolha um item e pague por Pix ou cartão. O valor vai direto para os noivos.</p>
+    </div>
+    <div class="jump">
+      <a class="btn" href="#casa">Para a nossa casa</a>
+      <a class="btn ghost" href="#luademel">Lua de mel</a>
+    </div>
+    <h3 class="group" id="casa">Para a nossa casa</h3>
+    <div class="gifts casa" id="giftsCasa"></div>
+    <h3 class="group" id="luademel">Para a lua de mel</h3>
+    <div class="gifts lua" id="gifts"></div>
+    <div class="free">
+      <label for="f-valor">Prefere outro valor? (R$)
+        <input id="f-valor" type="number" min="10" step="10" placeholder="Ex.: 200" inputmode="decimal">
+      </label>
+      <button class="btn" type="button" id="freeBtn">Gerar Pix</button>
+    </div>
+  </div>
+</section>
+
+<section id="recados">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Mural</p>
+      <h2>Deixe um recado</h2>
+      <p class="fine">Escreva uma mensagem para os noivos. Ela aparece aqui no mural.</p>
+    </div>
+    <div class="wall" id="wall"></div>
+    <div class="card narrow" style="margin:0 auto">
+      <form id="msgForm" novalidate>
+        <label for="m-nome">Seu nome
+          <input id="m-nome" name="nome" autocomplete="name" placeholder="Como quer assinar">
+        </label>
+        <label for="m-texto">Seu recado
+          <textarea id="m-texto" name="recado" rows="4" maxlength="500" placeholder="Escreva com carinho"></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar recado</button>
+        <div id="msgOk" class="ok" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="blue" id="duvidas">
+  <div class="wrap narrow">
+    <div class="head">
+      <p class="kicker">Perguntas frequentes <span class="sample">exemplo</span></p>
+      <h2>Dúvidas</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Posso levar acompanhante?</summary><p>Pedimos que venham só as pessoas citadas no convite. Na confirmação, você indica quem vai com você.</p></details>
+      <details><summary>Onde estacionar?</summary><p>Para sua comodidade, as ruas ao redor do Jardim Odhara oferecem vagas tranquilas para estacionar.</p></details>
+      <details><summary>Crianças são bem-vindas?</summary><p>Resposta dos noivos aqui.</p></details>
+      
+    </div>
+  </div>
+</section>
+
+<dialog id="pix">
+  <div class="dlg">
+    <p class="kicker">Presente via Pix</p>
+    <h3 id="pixTitle"></h3>
+    <p id="pixValue" style="margin:0;font-size:1.4rem;font-weight:600;color:var(--red)"></p>
+    <div class="qr" id="qr"></div>
+    <p class="fine" style="margin:0">Abra o app do seu banco, escolha Pix e leia o QR Code. Ou copie o código abaixo e use o Pix copia e cola.</p>
+    <div class="code" id="pixCode"></div>
+    <div class="actions">
+      <button class="btn" type="button" id="copyBtn">Copiar código</button>
+      <button class="btn ghost" type="button" id="closeBtn">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <img src="img/andorinha-logo.png" alt="">
+  <p class="names">Julia e Cleiton</p>
+  <p>Feitos para durar · 21.08.2027</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const CONFIG = {
+  dataHora: "2027-08-21T16:30:00-03:00",       // cerimônia 16h30
+  pixChave: "cleitonsouza1908@outlook.com",
+  pixNome: "JULIA E CLEITON",                   // até 25 letras, sem acento
+  pixCidade: "BELO HORIZONTE",                  // até 15 letras, sem acento
+  // Presentes "de verdade": o convidado escolhe o item, mas o valor vai para os noivos
+  casa: [
+    { nome: "Air fryer", desc: "Para os jantares rápidos", valor: 450, icone: "airfryer", cartao: "" },
+    { nome: "Liquidificador", desc: "Sucos e vitaminas de domingo", valor: 220, icone: "liquidificador", cartao: "" },
+    { nome: "Batedeira", desc: "Para os bolos de aniversário", valor: 350, icone: "batedeira", cartao: "" },
+    { nome: "Micro-ondas", desc: "O herói das marmitas", valor: 650, icone: "microondas", cartao: "" },
+    { nome: "Jogo de lençol", desc: "Algodão macio, casal", valor: 250, icone: "lencol", cartao: "" },
+    { nome: "Edredom", desc: "Para o frio de BH", valor: 380, icone: "edredom", cartao: "" },
+    { nome: "Smart TV", desc: "Para as noites de filme", valor: 2500, icone: "tv", cartao: "" },
+    { nome: "Rack da sala", desc: "Para a TV ficar bonita", valor: 800, icone: "rack", cartao: "" },
+    { nome: "Jogo de panelas", desc: "Para cozinhar juntos", valor: 600, icone: "panelas", cartao: "" },
+    { nome: "Cafeteira", desc: "O primeiro café do dia", valor: 300, icone: "cafeteira", cartao: "" },
+    { nome: "Jogo de toalhas", desc: "Banho e rosto, macias", valor: 200, icone: "toalhas", cartao: "" },
+    { nome: "Aspirador de pó", desc: "Casa limpa sem briga", valor: 500, icone: "aspirador", cartao: "" },
+    { nome: "Jogo de taças", desc: "Para brindar em casa", valor: 180, icone: "tacas", cartao: "" },
+    { nome: "Aparelho de jantar", desc: "Para receber a família", valor: 450, icone: "pratos", cartao: "" },
+    { nome: "Ferro de passar", desc: "Roupa alinhada", valor: 150, icone: "ferro", cartao: "" },
+    { nome: "Sanduicheira", desc: "Lanche da noite", valor: 130, icone: "sanduicheira", cartao: "" },
+    { nome: "Ventilador", desc: "Para o verão de BH", valor: 250, icone: "ventilador", cartao: "" },
+    { nome: "Geladeira", desc: "O coração da cozinha", valor: 3500, icone: "geladeira", cartao: "" },
+    { nome: "Máquina de lavar", desc: "Uma ajuda enorme na rotina", valor: 2800, icone: "lavar", cartao: "" },
+    { nome: "Jogo de cama de casal", desc: "Colcha e fronhas", valor: 320, icone: "cama", cartao: "" },
+    { nome: "Kit de facas", desc: "Para o chef da casa", valor: 220, icone: "facas", cartao: "" },
+    { nome: "Chaleira elétrica", desc: "Chá nas noites frias", valor: 160, icone: "chaleira", cartao: "" },
+    { nome: "Tábua de frios", desc: "Para receber os amigos", valor: 140, icone: "tabua", cartao: "" }
+  ],
+  // cartao: cole aqui o "link de pagamento" do Mercado Pago de cada cota
+  cotas: [
+    { nome: "Jantar da lua de mel", desc: "Um jantar especial a dois", valor: 150, cartao: "" },
+    { nome: "Drinks sob as estrelas", desc: "Para brindar a nós dois", valor: 120, cartao: "" },
+    { nome: "Café da manhã no hotel", desc: "Começar o dia sem pressa", valor: 80, cartao: "" },
+    { nome: "Passeio de barco", desc: "Um dia inteiro no mar", valor: 250, cartao: "" },
+    { nome: "Uma noite no hotel", desc: "Uma das diárias da viagem", valor: 400, cartao: "" },
+    { nome: "Ajuda nas passagens", desc: "Para chegar ao destino", valor: 500, cartao: "" }
+  ]
+};
+
+
+/* Recados de exemplo (no site final, vêm da planilha) */
+const RECADOS = [
+  { nome: "Tia Marta", texto: "Que alegria ver vocês dois assim. Contando os dias para dançar no casamento!" },
+  { nome: "Rafa", texto: "Eu estava lá no dia do bolo derrubado e já sabia. Amo vocês!" },
+  { nome: "Vó Lourdes", texto: "Que Deus abençoe essa união. Felicidades, meus queridos." }
+];
+
+/* Contagem regressiva */
+const alvo = new Date(CONFIG.dataHora).getTime();
+const pad = (n, l = 2) => String(n).padStart(l, "0");
+function tick() {
+  let s = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
+  const d = Math.floor(s / 86400); s %= 86400;
+  const h = Math.floor(s / 3600); s %= 3600;
+  const m = Math.floor(s / 60); s %= 60;
+  document.getElementById("cd-d").textContent = d;
+  document.getElementById("cd-h").textContent = pad(h);
+  document.getElementById("cd-m").textContent = pad(m);
+  document.getElementById("cd-s").textContent = pad(s);
+}
+tick(); setInterval(tick, 1000);
+
+/* RSVP (na prévia não envia nada) */
+document.getElementById("r-qtd").addEventListener("change", e => {
+  document.getElementById("acompWrap").hidden = e.target.value === "0";
+});
+document.getElementById("rsvpForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = document.getElementById("r-nome");
+  const ok = document.getElementById("rsvpOk");
+  const primeiro = nome.value.trim().split(" ")[0];
+  ok.hidden = false;
+  if (!primeiro) { ok.textContent = "Escreva seu nome para confirmar."; nome.focus(); return; }
+  ok.textContent = document.getElementById("r-sim").checked
+    ? `Obrigado, ${primeiro}! Sua presença está confirmada. (Prévia: nada foi enviado ainda.)`
+    : `Que pena, ${primeiro}. Obrigado por avisar. (Prévia: nada foi enviado ainda.)`;
+});
+
+/* Mural de recados */
+const wall = document.getElementById("wall");
+function addNote(r, first) {
+  const n = document.createElement("article");
+  n.className = "note";
+  n.innerHTML = `<p></p><div class="who"></div>`;
+  n.querySelector("p").textContent = r.texto;
+  n.querySelector(".who").textContent = r.nome;
+  first ? wall.prepend(n) : wall.appendChild(n);
+}
+RECADOS.forEach(r => addNote(r));
+document.getElementById("msgForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = document.getElementById("m-nome"), texto = document.getElementById("m-texto");
+  const ok = document.getElementById("msgOk");
+  ok.hidden = false;
+  if (!nome.value.trim() || !texto.value.trim()) { ok.textContent = "Escreva seu nome e o recado."; (nome.value.trim() ? texto : nome).focus(); return; }
+  addNote({ nome: nome.value.trim(), texto: texto.value.trim() }, true);
+  ok.textContent = "Recado colocado no mural. Obrigado! (Prévia: ele some quando a página recarrega.)";
+  texto.value = "";
+});
+
+/* Pix: código copia e cola no padrão do Banco Central (BR Code) */
+const f = (id, v) => id + pad(v.length) + v;
+function crc16(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, "0");
+}
+function pixPayload(valor) {
+  const conta = f("00", "br.gov.bcb.pix") + f("01", CONFIG.pixChave);
+  const p = f("00", "01") + f("26", conta) + f("52", "0000") + f("53", "986") +
+            f("54", valor.toFixed(2)) + f("58", "BR") + f("59", CONFIG.pixNome) +
+            f("60", CONFIG.pixCidade) + f("62", f("05", "***")) + "6304";
+  return p + crc16(p);
+}
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });
+
+const dlg = document.getElementById("pix");
+function abrirPix(titulo, valor) {
+  const code = pixPayload(valor);
+  document.getElementById("pixTitle").textContent = titulo;
+  document.getElementById("pixValue").textContent = brl(valor);
+  document.getElementById("pixCode").textContent = code;
+  const qr = document.getElementById("qr");
+  qr.innerHTML = "";
+  if (window.QRCode) new QRCode(qr, { text: code, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+  else qr.textContent = "QR Code indisponível. Use o código abaixo.";
+  document.getElementById("copyBtn").textContent = "Copiar código";
+  dlg.showModal();
+}
+document.getElementById("closeBtn").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.getElementById("copyBtn").onclick = function () {
+  const el = document.getElementById("pixCode");
+  navigator.clipboard.writeText(el.textContent).then(
+    () => { this.textContent = "Código copiado"; },
+    () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); this.textContent = "Código selecionado"; }
+  );
+};
+
+const ICONES = {
+  airfryer: '<rect x="16" y="10" width="32" height="44" rx="10"/><rect x="21" y="30" width="22" height="16" rx="3"/><path d="M27 38h10M24 18h16"/><circle cx="32" cy="23" r="1.5"/>',
+  liquidificador: '<path d="M22 8h20l-3 30H25z"/><path d="M42 14h4v14h-5M24 18h16M20 38h24l2 16H18z"/><circle cx="32" cy="46" r="2"/>',
+  batedeira: '<path d="M14 26c0-8 8-14 18-14h12c4 0 6 3 6 6v6H14z"/><path d="M44 24v28M20 54h30M30 26v8M26 34h8l-2 8h-4z"/>',
+  microondas: '<rect x="8" y="16" width="48" height="32" rx="4"/><rect x="13" y="21" width="28" height="22" rx="2"/><path d="M47 23h4M47 29h4M47 35h4M18 56v-8M46 56v-8"/>',
+  lencol: '<path d="M10 22h44v28H10z"/><path d="M10 30h44M16 22v-6h32v6"/><path d="M20 38c4 3 8 3 12 0s8-3 12 0"/>',
+  edredom: '<path d="M8 20c8-4 16 4 24 0s16-4 24 0v26c-8 4-16-4-24 0s-16 4-24 0z"/><path d="M8 33c8-4 16 4 24 0s16-4 24 0M24 20v26M40 20v26"/>',
+  tv: '<rect x="6" y="12" width="52" height="32" rx="3"/><path d="M24 52h16M32 44v8"/><path d="M47 18l4 4" opacity=".6"/>',
+  rack: '<rect x="6" y="28" width="52" height="18" rx="2"/><path d="M24 28v18M40 28v18M10 46v6M54 46v6M20 22h24v6M30 37h-2M36 37h-2"/>',
+  cafeteira: '<path d="M18 10h28v8H18zM20 18v8l6 6v14h12V32l6-6v-8"/><path d="M16 54h32M24 46h16v8H24z"/>',
+  toalhas: '<rect x="12" y="14" width="40" height="12" rx="3"/><rect x="14" y="26" width="36" height="12" rx="3"/><rect x="12" y="38" width="40" height="12" rx="3"/><path d="M18 20h28M20 32h24M18 44h28" opacity=".5"/>',
+  aspirador: '<path d="M44 8v30"/><path d="M44 38c-6 0-12 2-14 8h20c0-4-2-8-6-8zM24 52h30"/><circle cx="20" cy="40" r="8"/><path d="M20 32c4-10 14-12 24-12"/>',
+  tacas: '<path d="M14 10h14c0 10-2 18-7 18s-7-8-7-18zM21 28v20M15 50h12M36 10h14c0 10-2 18-7 18s-7-8-7-18zM43 28v20M37 50h12"/>',
+  pratos: '<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><path d="M8 14v12c0 3 2 5 4 5v22M12 14v10M56 14c-3 2-5 8-5 14h5v25"/>',
+  ferro: '<path d="M8 46c2-14 14-24 32-24h12l4 24z"/><path d="M28 22c0-6 4-10 10-10h14v10M8 46h48"/><circle cx="38" cy="34" r="2"/>',
+  sanduicheira: '<path d="M10 30c0-8 10-14 22-14s22 6 22 14z"/><rect x="10" y="30" width="44" height="14" rx="4"/><path d="M54 37h6M24 23h16"/>',
+  ventilador: '<circle cx="32" cy="24" r="16"/><circle cx="32" cy="24" r="3"/><path d="M32 21c0-6 4-10 8-8M35 25c5 3 6 8 2 10M29 25c-5 3-10 1-10-3M32 40v12M22 54h20"/>',
+  geladeira: '<rect x="16" y="6" width="32" height="52" rx="4"/><path d="M16 24h32M22 13v6M22 30v10"/>',
+  lavar: '<rect x="12" y="8" width="40" height="48" rx="4"/><path d="M12 18h40"/><circle cx="32" cy="37" r="12"/><path d="M24 39c4-3 12 3 16 0"/><circle cx="20" cy="13" r="1.5"/>',
+  cama: '<path d="M8 44V22M56 44V30M8 34h48v10H8zM8 50v-6M56 50v-6"/><rect x="14" y="26" width="14" height="8" rx="3"/><path d="M8 30h48"/>',
+  facas: '<path d="M14 54L40 10c6 4 6 14 0 20L22 54z"/><path d="M34 54l12-24M28 54h22v4H28z"/>',
+  chaleira: '<path d="M18 52h28l-3-30H21z"/><path d="M24 22c0-6 4-10 8-10s8 4 8 10M46 28c6 0 8 4 8 8s-4 8-9 8M18 28l-6-6"/><path d="M14 56h36"/>',
+  tabua: '<rect x="8" y="22" width="40" height="26" rx="6"/><path d="M48 35h10"/><circle cx="60" cy="35" r="2"/><path d="M16 30h8v6h-8zM28 38h8v4h-8zM30 28c2-2 6-2 8 0"/>',
+  panelas: '<path d="M8 30h36v14c0 5-4 8-9 8H17c-5 0-9-3-9-8z"/><path d="M44 34h12M6 30h42M18 30c0-6 4-9 8-9s8 3 8 9M26 21v-3"/>'
+};
+
+function criarSelo(c, comFoto) {
+  const card = document.createElement("article");
+  card.className = "gift stamp";
+  card.innerHTML = `<div class="stamp-in">
+      <div class="top"><span class="price"></span></div>
+      ${comFoto ? `<div class="pic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[c.icone] || ""}</svg></div>` : ""}
+      <div><h4 class="name" style="margin:0"></h4><p class="desc"></p></div>
+      <div class="pay">
+        <button type="button" class="main">Pix</button>
+        <a class="card" target="_blank" rel="noopener"></a>
+      </div></div>`;
+  card.querySelector(".price").textContent = brl(c.valor);
+  card.querySelector(".name").textContent = c.nome;
+  card.querySelector(".desc").textContent = c.desc;
+  card.querySelector(".main").onclick = () => abrirPix(c.nome, c.valor);
+  const bc = card.querySelector(".card");
+  if (c.cartao) { bc.textContent = "Cartão"; bc.href = c.cartao; }
+  else { bc.textContent = "Cartão em breve"; bc.setAttribute("aria-disabled", "true"); }
+  return card;
+}
+CONFIG.casa.forEach(c => document.getElementById("giftsCasa").appendChild(criarSelo(c, true)));
+CONFIG.cotas.forEach(c => document.getElementById("gifts").appendChild(criarSelo(c, false)));
+document.getElementById("freeBtn").onclick = () => {
+  const inp = document.getElementById("f-valor");
+  const v = parseFloat(inp.value);
+  if (!v || v < 1) { inp.focus(); inp.placeholder = "Digite um valor"; return; }
+  abrirPix("Presente livre", Math.round(v * 100) / 100);
+};
+</script>
+</body>
+</html>
