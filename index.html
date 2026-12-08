@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: álbum de recortes. Faixas azul-claras alternam com papel bege; fotos como polaroides com fita; detalhes em vermelho. Visual único, sem modo escuro. */
+@font-face { font-family: "Julia Manuscrita"; src: url("fonts/JuliaManuscrita-Regular.woff2") format("woff2"), url("fonts/JuliaManuscrita-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Letra a Mao"; src: url("fonts/LetraAMao-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "IM Fell English"; src: url("fonts/IMFellEnglish-Regular.ttf") format("truetype"); font-style: normal; font-display: swap; }
 @font-face { font-family: "IM Fell English"; src: url("fonts/IMFellEnglish-Italic.ttf") format("truetype"); font-style: italic; font-display: swap; }
@@ -27,7 +28,7 @@
   --line: #d9d2bd;
   --sample-bg: #fff1c9;
   --sample-fg: #6b4e12;
-  --script: "Letra a Mao", "Mrs Saint Delafield", cursive;
+  --script: "Julia Manuscrita", "Letra a Mao", cursive; /* alfabeto da Julia; "&" vem da Letra a Mão */
   --serif: "IM Fell English", "EB Garamond", "Garamond", serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .38 0 0 0 -.15'/%3E%3C/filter%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 .38 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
   color-scheme: light;
@@ -51,9 +52,13 @@ h2 { font-family: var(--script); font-size: clamp(3.4rem, 11vw, 5rem); line-heig
 
 section { padding-block: 4.5rem; position: relative; }
 .blue { background: var(--beige); color: var(--ink); }
+/* Presentes no azul #283658 */
+#presentes { background: #283658 var(--grain); color: var(--beige); }
+#presentes .head h2, #presentes .group, #presentes .head .kicker, #presentes .head .fine { color: var(--beige); }
+#presentes .head .kicker, #presentes .head .fine { opacity: .85; }
 /* Detalhes em verde: presentes, recados */
 #presentes .btn, #recados .btn, #presentes .casa .stamp-in .pay button.main { background: var(--accent); border-color: var(--accent); color: var(--beige); }
-#presentes .btn.ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
+#presentes .btn.ghost { background: transparent; color: var(--beige); border-color: var(--beige); }
 #presentes .casa .stamp-in .price, #recados .note .who, #presentes .casa .stamp-in .pay button, #presentes .casa .stamp-in .pay a { color: var(--accent); }
 #presentes .casa .stamp-in .pay button, #presentes .casa .stamp-in .pay a { border-color: var(--accent); }
 #presentes .casa .stamp-in .pay button.main { color: var(--beige); }
@@ -84,7 +89,8 @@ nav.top .logo img { width: 46px; height: auto; display: block; }
 .cover { background: var(--blue-deep); line-height: 0; }
 .cover img { display: block; width: 100%; height: auto; max-height: calc(100svh - 50px); object-fit: cover; object-position: center 40%; }
 /* Contagem regressiva */
-.hero { background: var(--beige); color: var(--ink); padding-block: 3.2rem 3.8rem; text-align: center; overflow: hidden; }
+.data-praia img { display: block; width: 100%; height: auto; margin-bottom: 3rem; }
+.hero { background: var(--beige); color: var(--ink); padding-block: 0 3.8rem; text-align: center; overflow: hidden; }
 .hero .logo-big { width: 120px; height: auto; margin: 0 auto .6rem; display: block; }
 .hero .kicker { color: var(--muted); }
 .hero .when { font-size: 1.3rem; letter-spacing: .3em; text-transform: uppercase; margin: .6rem 0 .2rem; }
@@ -108,7 +114,17 @@ nav.top .logo img { width: 46px; height: auto; display: block; }
 .save .letter h3 { font-family: var(--script); font-size: 3.2rem; color: var(--ink); line-height: 1.1; }
 .save .letter p { margin: .8rem auto 0; max-width: 36ch; }
 
-/* História */
+/* História (fundo de lua com bilhete) */
+section.historia { padding: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--beige); }
+.hist-foto { display: grid; place-items: center; padding: 4rem 2rem; }
+.hist-foto img { width: min(380px, 100%); aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) contrast(1.05); box-shadow: 0 6px 18px rgb(10 11 20 / .18); }
+.hist-lua { background: #777 url("img/fotos/lua-textura.webp") center / cover; padding: 3.5rem clamp(1rem, 5vw, 3.5rem); display: grid; place-items: center; }
+.bilhete { position: relative; background: #f3eedd var(--grain); color: var(--ink); padding: 2.4rem 2rem 2rem; max-width: 520px; transform: rotate(-1.5deg); box-shadow: 0 10px 26px rgb(0 0 0 / .35); text-align: justify; hyphens: auto; }
+.bilhete h2 { font-size: clamp(2.4rem, 6vw, 3.2rem); text-align: left; margin-bottom: 1rem; }
+.bilhete p { margin: 0 0 .9rem; font-size: .98rem; line-height: 1.55; }
+.bilhete .clipe { position: absolute; top: -34px; right: 38px; width: 26px; height: 72px; transform: rotate(8deg); }
+@media (max-width: 760px) { .bilhete { text-align: left; } section.historia { grid-template-columns: 1fr; } .hist-foto { padding: 3rem 1.5rem 2rem; } }
+/* História antiga */
 .story { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; }
 .story .text p { margin: 0 0 1rem; }
 .story .pics { position: relative; min-height: 420px; }
@@ -232,6 +248,9 @@ body.trancado { overflow: hidden; }
 .som[aria-pressed="false"] .off { display: block; }
 #ytplayer { position: fixed; left: -9999px; top: 0; width: 200px; height: 113px; }
 @media (prefers-reduced-motion: reduce) { .entrada { transition: none; } }
+/* Títulos no alfabeto da Julia, só em maiúsculas */
+h1, h2, h3, .group, .note .who, footer .names, .ticket .mono { text-transform: uppercase; }
+.dlg h3, .entrada h1 { text-transform: uppercase; }
 </style>
 </head>
 <body class="trancado">
@@ -276,9 +295,11 @@ body.trancado { overflow: hidden; }
 </header>
 
 <section class="hero" id="contagem">
-  <span class="star" style="left:8%;top:36px"><svg><use href="#estrela"/></svg></span>
+  <picture class="data-praia">
+    <source media="(max-width: 700px)" srcset="img/fotos/data-praia-mobile.webp">
+    <img src="img/fotos/data-praia.webp" width="1366" height="765" alt="Foto de Julia e Cleiton num envelope, na praia, ao lado de um cartão: Agosto 21, 2027. Feitos um pro outro, feitos pra durar. Cleiton e Julia." loading="lazy">
+  </picture>
   <div class="wrap narrow">
-    <img class="logo-big" src="img/andorinha-logo.png" alt="Andorinha">
     <p class="kicker">Falta pouco</p>
     <p class="when">21 · 08 · 2027</p>
     <p class="where">Jardim Odhara, Pampulha, Belo Horizonte</p>
@@ -313,20 +334,21 @@ body.trancado { overflow: hidden; }
   </div>
 </section>
 
-<section class="blue" id="historia">
-  <span class="star" style="left:6%;top:40px"><svg><use href="#estrela"/></svg></span>
-  <div class="wrap story">
-    <div class="text">
-      <h2>Nossa história</h2>
-      <p class="kicker" style="margin:.4rem 0 1.2rem">Era uma vez...</p>
-      <p>uma menina aventureira que jurou fugir do amor e um menino de coração gentil, que preferia um bom filme a qualquer aventura.</p>
-      <p>Aos 14 anos, começaram a conversar e nunca mais pararam. Nove anos, muitos filmes e incontáveis passeios na Praça da Liberdade depois, a conversa continua, e agora ganha um novo capítulo.</p>
-      <p><em>E eles viverão curiosos para sempre.</em></p>
-    </div>
-    <div class="pics">
-      <figure class="polaroid p1"><img src="img/fotos/selfie.webp" alt="Júlia e Cleiton numa selfie"><figcaption>bom dia</figcaption></figure>
-      <figure class="polaroid p2"><img src="img/fotos/noite.webp" alt="Julia e Cleiton abraçados num bar à noite"><figcaption>nossas noites</figcaption></figure>
-    </div>
+<section class="historia" id="historia">
+  <div class="hist-foto">
+    <img src="img/fotos/pb.webp" alt="Cleiton e Julia rindo juntos, em preto e branco" loading="lazy">
+  </div>
+  <div class="hist-lua">
+    <article class="bilhete">
+      <svg class="clipe" viewBox="0 0 40 110" aria-hidden="true"><path d="M14 100V18a8 8 0 0 1 16 0v74a12 12 0 0 1-24 0V24" fill="none" stroke="#8d8d8d" stroke-width="3" stroke-linecap="round"/></svg>
+      <h2>Era uma vez...</h2>
+      <p>Num reino muito, muito distante... do centro de Belo Horizonte, chamado Barreiro, um menino chamado Cleiton. Cresceu brincando sozinho e descobrindo o mundo no próprio ritmo. Tímido e organizado, só perdia a compostura diante de uma equação bonita ou de um jogo de futebol.</p>
+      <p>No mesmo reino vivia Júlia, uma menina aventureira que andava descalça pelo quintal, fazendo perguntas que ninguém sabia responder. Apaixonada pelos estudos, decidiu que o amor ficaria para depois. De preferência, para nunca.</p>
+      <p>Aos 14 anos, os dois estudavam na mesma escola para entrar no Cefet. Um dia, Cleiton mandou uma mensagem no WhatsApp, e a conversa nunca mais parou. Aprovados em campi diferentes, durante três anos ele atravessou a cidade uma vez por semana para encontrá-la. Falavam de ciência, das matérias difíceis e do cabelo dela. Nunca do óbvio.</p>
+      <p>Em 2015, Cleiton confessou que estava apaixonado. Júlia, que nunca para de falar, ficou em silêncio. Mas é impossível resistir à pessoa mais gentil que ela já conheceu, e, perto da formatura, ela se rendeu. Começaram a namorar.</p>
+      <p>Vieram cinemas, passeios na Praça da Liberdade, faculdades, provas difíceis e formaturas. Hoje, o engenheiro calcula como, a bióloga pergunta por quê, e os dois continuam trocando curiosidades como aos 14 anos.</p>
+      <p>Agora, o reino inteiro está convocado para celebrar essa história. <em>E eles viverão curiosos para sempre.</em></p>
+    </article>
   </div>
 </section>
 
