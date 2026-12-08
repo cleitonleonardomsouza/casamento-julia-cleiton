@@ -11,19 +11,27 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: álbum de recortes. Faixas azul-claras alternam com papel bege; fotos como polaroides com fita; detalhes em vermelho. Visual único, sem modo escuro. */
+@font-face { font-family: "Julia Manuscrita"; src: url("fonts/JuliaManuscrita-Regular.woff2") format("woff2"), url("fonts/JuliaManuscrita-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Letra a Mao"; src: url("fonts/LetraAMao-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("fonts/IMFellEnglish-Regular.ttf") format("truetype"); font-style: normal; font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("fonts/IMFellEnglish-Italic.ttf") format("truetype"); font-style: italic; font-display: swap; }
 :root {
-  --blue: #a9bfca;
-  --blue-deep: #8ea9b6;
+  --blue: #f1eddf; /* tudo bege */
+  --navy: #0a0b14;
+  --blue-deep: #0a0b14;
   --beige: #f1eddf;
   --paper: #fbf8ef;
-  --red: #7b1a1a;
-  --ink: #2b3640;
-  --muted: #5b6770;
+  --red: #7b1a1a; /* só na estrelinha */
+  --accent: #283658; /* azul dos detalhes (antes verde) */
+  --title: #283658; /* azul de alguns títulos */
+  --ink: #283658; /* textos em azul */
+  --muted: #4a4b57;
   --line: #d9d2bd;
   --sample-bg: #fff1c9;
   --sample-fg: #6b4e12;
-  --script: "Mrs Saint Delafield", "Snell Roundhand", "Apple Chancery", cursive;
-  --serif: "EB Garamond", "Garamond", "Times New Roman", serif;
+  --script: "Julia Manuscrita", "Letra a Mao", cursive; /* alfabeto da Julia; "&" vem da Letra a Mão */
+  --serif: "IM Fell English", "EB Garamond", "Garamond", serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .38 0 0 0 -.15'/%3E%3C/filter%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 .38 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -32,20 +40,34 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--beige); color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.6; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--blue); }
-a { color: var(--red); }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .wrap { max-width: 980px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .narrow { max-width: 720px; }
 h1, h2, h3 { font-weight: 400; margin: 0; text-wrap: balance; }
-h2 { font-family: var(--script); font-size: clamp(3.4rem, 11vw, 5rem); line-height: 1; color: var(--red); padding-top: .2em; }
+h2 { font-family: var(--script); font-size: clamp(3.4rem, 11vw, 5rem); line-height: 1; color: var(--ink); padding-top: .2em; }
 .kicker { font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0; font-weight: 500; }
 .sample { display: inline-block; background: var(--sample-bg); color: var(--sample-fg); font: 600 .62rem/1.5 var(--serif); letter-spacing: .1em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 3px; vertical-align: middle; }
 .fine { font-size: .95rem; color: var(--muted); margin: .7rem 0 0; }
 .preview-bar { background: var(--sample-bg); color: var(--sample-fg); font-size: .85rem; text-align: center; padding-block: .45rem; }
 
 section { padding-block: 4.5rem; position: relative; }
-.blue { background: var(--blue); }
-.stripes { background: repeating-linear-gradient(90deg, var(--blue) 0 14px, var(--beige) 14px 30px); }
+.blue { background: var(--beige); color: var(--ink); }
+/* Presentes no azul #283658 */
+#presentes { background: #283658 var(--grain); color: var(--beige); }
+#presentes .head h2, #presentes .group, #presentes .head .kicker, #presentes .head .fine { color: var(--beige); }
+#presentes .head .kicker, #presentes .head .fine { opacity: .85; }
+#presentes .jump .btn { background: var(--beige); color: #283658; border-color: var(--beige); }
+#presentes .jump .btn.ghost { background: transparent; color: var(--beige); }
+/* Detalhes em verde: presentes, recados */
+#presentes .btn, #recados .btn, #presentes .casa .stamp-in .pay button.main { background: var(--accent); border-color: var(--accent); color: var(--beige); }
+#presentes .btn.ghost { background: transparent; color: var(--beige); border-color: var(--beige); }
+#presentes .casa .stamp-in .price, #recados .note .who, #presentes .casa .stamp-in .pay button, #presentes .casa .stamp-in .pay a { color: var(--accent); }
+#presentes .casa .stamp-in .pay button, #presentes .casa .stamp-in .pay a { border-color: var(--accent); }
+#presentes .casa .stamp-in .pay button.main { color: var(--beige); }
+#recados .note::after { border-color: var(--accent); }
+#presentes .group { color: inherit; }
+.stripes { background: repeating-linear-gradient(90deg, rgb(10 11 20 / .07) 0 14px, transparent 14px 30px) var(--beige); }
 .head { text-align: center; margin-bottom: 2.4rem; }
 
 /* Estrela vermelha desenhada à mão */
@@ -53,49 +75,59 @@ section { padding-block: 4.5rem; position: relative; }
 .star svg { width: 100%; height: 100%; display: block; }
 
 /* Polaroide com fita */
-.polaroid { background: #fffdf7; padding: 10px 10px 34px; box-shadow: 0 6px 18px rgb(43 54 64 / .18); position: relative; margin: 0; max-width: 100%; }
+.polaroid { background: #fffdf7; padding: 10px 10px 34px; box-shadow: 0 6px 18px rgb(10 11 20 / .18); position: relative; margin: 0; max-width: 100%; }
 .polaroid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
-.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--script); font-size: 1.6rem; color: var(--ink); line-height: 1.2; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); line-height: 1.2; }
 .polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgb(241 237 223 / .8); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
 
 /* Navegação */
-nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--blue); border-bottom: 1px solid rgb(43 54 64 / .12); }
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--beige); border-bottom: 1px solid rgb(10 11 20 / .12); }
 nav.top .wrap { display: flex; gap: 1.3rem; overflow-x: auto; padding-block: .6rem; scrollbar-width: none; align-items: center; }
 nav.top a { color: var(--ink); text-decoration: none; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
-nav.top a:hover { color: var(--red); }
-nav.top .logo { margin-right: auto; display: flex; align-items: center; gap: .4rem; font: 2rem/1 var(--script); letter-spacing: 0; text-transform: none; color: var(--red); }
-nav.top .logo img { width: 40px; height: auto; }
+nav.top a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+nav.top .logo { margin-right: auto; display: flex; align-items: center; gap: .4rem; font: 2rem/1 var(--script); letter-spacing: 0; text-transform: none; }
+nav.top .logo img { width: 46px; height: auto; display: block; }
 
-/* Início */
-.hero { background: var(--blue); padding-block: 2.6rem 4.5rem; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: center; }
-.hero .intro { text-align: center; position: relative; }
-.hero .logo-big { width: 170px; height: auto; margin: 0 auto .4rem; display: block; }
-.hero h1 { font-family: var(--script); font-size: clamp(4.4rem, 17vw, 7.4rem); line-height: .95; color: var(--red); padding-top: .15em; }
-.hero h1 span { display: block; font-size: .5em; color: var(--ink); line-height: 1.1; }
-.hero .when { font-size: 1.15rem; letter-spacing: .3em; text-transform: uppercase; margin: 1.2rem 0 .3rem; }
-.hero .where { font-style: italic; color: var(--ink); margin: 0; }
-.hero .photo { position: relative; justify-self: center; width: min(400px, 92%); transform: rotate(3deg); }
+/* Capa: foto com os nomes */
+.cover { background: var(--blue-deep); line-height: 0; }
+.cover img { display: block; width: 100%; height: auto; max-height: calc(100svh - 50px); object-fit: cover; object-position: center 40%; }
+/* Contagem regressiva */
+.data-praia img { display: block; width: 100%; height: auto; margin-top: 3.8rem; }
+.hero { background: var(--beige); color: var(--ink); padding-block: 3.4rem 0; text-align: center; overflow: hidden; }
+.hero .logo-big { width: 120px; height: auto; margin: 0 auto .6rem; display: block; }
+.hero .kicker { color: var(--muted); }
+.hero .when { font-size: 1.3rem; letter-spacing: .3em; text-transform: uppercase; margin: .6rem 0 .2rem; }
+.hero .where { font-style: italic; margin: 0; }
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; max-width: 380px; margin: 1.8rem auto 0; }
-.countdown div { background: var(--beige); padding: .55rem .2rem .4rem; box-shadow: 0 2px 6px rgb(43 54 64 / .1); }
-.countdown b { display: block; font: 500 1.9rem/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; color: var(--red); }
+.countdown div { background: var(--paper); outline: 1px solid var(--line); outline-offset: -5px; padding: .55rem .2rem .4rem; box-shadow: 0 2px 6px rgb(10 11 20 / .1); }
+.countdown b { display: block; font: 500 1.9rem/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
 .countdown span { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.btn { display: inline-flex; align-items: center; justify-content: center; font: 500 .82rem/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; padding: 1rem 1.5rem; border: 1px solid var(--red); background: var(--red); color: var(--beige); text-decoration: none; cursor: pointer; border-radius: 2px; }
-.btn.ghost { background: transparent; color: var(--red); }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 500 .82rem/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; padding: 1rem 1.5rem; border: 1px solid var(--ink); background: var(--ink); color: var(--beige); text-decoration: none; cursor: pointer; border-radius: 2px; }
+.btn.ghost { background: transparent; color: var(--ink); }
 .hero .actions { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
 
 /* Cartão de data (save the date) */
 .save { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-.ticket { background: var(--red); color: var(--beige); padding: 2.2rem 1.8rem; text-align: center; transform: rotate(-2deg); box-shadow: 0 8px 20px rgb(43 54 64 / .2); position: relative; }
+.ticket { background: var(--paper); color: var(--ink); outline: 1px solid var(--ink); outline-offset: -10px; padding: 2.2rem 1.8rem; text-align: center; transform: rotate(-2deg); box-shadow: 0 8px 20px rgb(10 11 20 / .2); position: relative; }
 .ticket .date { font-size: 2rem; letter-spacing: .08em; line-height: 1.2; }
 .ticket .sep { width: 60px; height: 1px; background: currentColor; opacity: .6; margin: 1rem auto; }
 .ticket p { margin: .2rem 0; }
-.ticket .mono { font: 3.2rem/1 var(--script); margin-top: .8rem; }
+.ticket .mono { display: block; width: 84px; height: auto; margin: 1rem auto 0; }
 .save .letter { text-align: center; }
-.save .letter h3 { font-family: var(--script); font-size: 3.2rem; color: var(--red); line-height: 1.1; }
+.save .letter h3 { font-family: var(--script); font-size: clamp(2.2rem, 6vw, 2.7rem); color: var(--ink); line-height: 1.1; }
 .save .letter p { margin: .8rem auto 0; max-width: 36ch; }
 
-/* História */
+/* História (fundo de lua com bilhete) */
+section.historia { padding: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--beige); }
+.hist-foto { display: grid; place-items: center; padding: 4rem 2rem; }
+.hist-foto img { width: min(380px, 100%); aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) contrast(1.05); box-shadow: 0 6px 18px rgb(10 11 20 / .18); }
+.hist-lua { background: #777 url("img/fotos/lua-textura.webp") center / cover; padding: 3.5rem clamp(1rem, 5vw, 3.5rem); display: grid; place-items: center; }
+.bilhete { position: relative; background: #f3eedd var(--grain); color: var(--ink); padding: 2.4rem 2rem 2rem; max-width: 520px; transform: rotate(-1.5deg); box-shadow: 0 10px 26px rgb(0 0 0 / .35); text-align: justify; hyphens: auto; }
+.bilhete h2 { font-size: clamp(2.4rem, 6vw, 3.2rem); text-align: left; margin-bottom: 1rem; }
+.bilhete p { margin: 0 0 .9rem; font-size: .98rem; line-height: 1.55; }
+.bilhete .clipe { position: absolute; top: -34px; right: 38px; width: 26px; height: 72px; transform: rotate(8deg); }
+@media (max-width: 760px) { .bilhete { text-align: left; } section.historia { grid-template-columns: 1fr; } .hist-foto { padding: 3rem 1.5rem 2rem; } }
+/* História antiga */
 .story { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; }
 .story .text p { margin: 0 0 1rem; }
 .story .pics { position: relative; min-height: 420px; }
@@ -107,7 +139,7 @@ nav.top .logo img { width: 40px; height: auto; }
 /* Sobre o casamento */
 .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; text-align: center; }
 .about .item svg { width: 46px; height: 46px; color: var(--red); }
-.about h3 { font-family: var(--script); font-size: 2.6rem; color: var(--red); line-height: 1.1; margin-top: .3rem; }
+.about h3 { font-family: var(--script); font-size: 2.6rem; color: var(--ink); line-height: 1.1; margin-top: .3rem; }
 .about p { margin: .4rem 0 0; }
 .mapbox { margin-top: 2.6rem; background: var(--paper); border: 1px solid var(--line); padding: 1.4rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
 .mapbox p { margin: 0; }
@@ -119,79 +151,78 @@ nav.top .logo img { width: 40px; height: auto; }
 .gallery .polaroid:nth-child(3n) { transform: rotate(-1deg); }
 
 /* RSVP */
-.card { background: var(--paper); padding: 2rem clamp(1.2rem, 4vw, 2.2rem); box-shadow: 0 8px 24px rgb(43 54 64 / .15); }
+.card { background: var(--paper); padding: 2rem clamp(1.2rem, 4vw, 2.2rem); box-shadow: 0 8px 24px rgb(10 11 20 / .15); }
 form { display: grid; gap: 1rem; }
 label { display: grid; gap: .3rem; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 input, select, textarea { font: 400 1.05rem var(--serif); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 2px; padding: .75rem .85rem; width: 100%; letter-spacing: 0; text-transform: none; }
 .choice { display: flex; gap: .6rem; flex-wrap: wrap; }
 .choice label { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); padding: .55rem .9rem; cursor: pointer; font-size: 1.02rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: #fff; }
-.choice input { width: auto; accent-color: var(--red); }
+.choice input { width: auto; accent-color: var(--ink); }
 .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-.ok { background: var(--beige); border-left: 3px solid var(--red); padding: .9rem 1rem; }
+.ok { background: var(--beige); border-left: 3px solid var(--ink); padding: .9rem 1rem; }
 
 /* Presentes */
 .jump { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
-.group { font-family: var(--script); font-size: 3rem; color: var(--red); text-align: center; margin: 3rem 0 1rem; line-height: 1.1; scroll-margin-top: 4.5rem; }
+.group { font-family: var(--script); font-size: 3rem; color: var(--ink); text-align: center; margin: 3rem 0 1rem; line-height: 1.1; scroll-margin-top: 4.5rem; }
 #casa { margin-top: 0; }
 .gifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.2rem; }
 .gifts.casa { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .9rem; }
 @media (min-width: 900px) { .gifts.casa { grid-template-columns: repeat(6, 1fr); } .gifts.lua { grid-template-columns: repeat(3, 1fr); } }
-.stamp { padding: 8px; background: radial-gradient(circle, transparent 4px, var(--paper) 4.5px) -6px -6px / 12px 12px; filter: drop-shadow(0 1px 2px rgb(43 54 64 / .2)); }
-.stamp-in { height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; gap: .3rem; padding: .9rem .85rem .85rem; background: var(--paper); outline: 1px solid var(--line); outline-offset: -5px; }
+.stamp { padding: 8px; background: radial-gradient(circle, transparent 4px, var(--paper) 4.5px) -6px -6px / 12px 12px; filter: drop-shadow(0 1px 2px rgb(10 11 20 / .2)); }
+.stamp-in { color: var(--ink); height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; gap: .3rem; padding: .9rem .85rem .85rem; background: var(--paper); outline: 1px solid var(--line); outline-offset: -5px; }
 .stamp-in .top { display: flex; justify-content: flex-end; }
-.stamp-in .price { font: 600 1.35rem/1 var(--serif); color: var(--red); font-variant-numeric: lining-nums; }
+.stamp-in .price { font: 600 1.35rem/1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums; }
 .stamp-in .pic { display: grid; place-items: center; aspect-ratio: 16/10; background: var(--beige); color: var(--ink); }
 .stamp-in .pic svg { width: 44%; height: auto; }
 .stamp-in .name { font: 500 1.15rem/1.2 var(--serif); margin-top: .35rem; }
 .stamp-in .desc { font-size: .9rem; color: var(--muted); margin: .1rem 0 0; }
 .stamp-in .pay { display: grid; gap: .35rem; margin-top: .7rem; }
-.stamp-in .pay button, .stamp-in .pay a { font: 500 .72rem/1 var(--serif); letter-spacing: .16em; text-transform: uppercase; padding: .7rem .4rem; border: 1px solid var(--red); background: transparent; color: var(--red); cursor: pointer; text-align: center; text-decoration: none; }
-.stamp-in .pay button.main { background: var(--red); color: var(--beige); }
+.stamp-in .pay button, .stamp-in .pay a { font: 500 .72rem/1 var(--serif); letter-spacing: .16em; text-transform: uppercase; padding: .7rem .4rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; text-align: center; text-decoration: none; }
+.stamp-in .pay button.main { background: var(--ink); color: var(--beige); }
 .stamp-in .pay a[aria-disabled] { opacity: .45; pointer-events: none; border-color: var(--muted); color: var(--muted); }
-.lua .stamp-in { background: var(--red); outline-color: rgb(241 237 223 / .5); color: var(--beige); }
+.lua .stamp-in { background: var(--accent); outline-color: rgb(241 237 223 / .5); color: var(--beige); }
 .lua .stamp-in .price, .lua .stamp-in .desc { color: var(--beige); }
 .lua .stamp-in .desc { opacity: .8; }
-.lua .stamp-in .pay button.main { background: var(--beige); color: var(--red); border-color: var(--beige); }
+.lua .stamp-in .pay button.main { background: var(--beige); color: var(--accent); border-color: var(--beige); }
 .lua .stamp-in .pay a { border-color: rgb(241 237 223 / .6); color: var(--beige); }
 .lua .stamp-in .pay a[aria-disabled] { color: var(--beige); border-color: var(--beige); }
-.free { display: flex; gap: .6rem; flex-wrap: wrap; align-items: end; margin-top: 2rem; background: var(--paper); padding: 1.2rem; }
+.free { color: var(--ink); display: flex; gap: .6rem; flex-wrap: wrap; align-items: end; margin-top: 2rem; background: var(--paper); padding: 1.2rem; }
 .free label { flex: 1 1 180px; }
 
 /* Recados */
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.4rem; margin-bottom: 2.6rem; }
-.note { background: var(--paper); padding: 1.3rem 1.2rem 1rem; box-shadow: 0 4px 12px rgb(43 54 64 / .14); position: relative; }
+.note { background: var(--paper); padding: 1.3rem 1.2rem 1rem; box-shadow: 0 4px 12px rgb(10 11 20 / .14); position: relative; }
 .note:nth-child(3n+1) { transform: rotate(-1.5deg); }
 .note:nth-child(3n+2) { transform: rotate(1deg); }
-.note::after { content: ""; position: absolute; top: 10px; right: 10px; width: 34px; height: 40px; border: 1px dashed var(--red); opacity: .5; }
+.note::after { content: ""; position: absolute; top: 10px; right: 10px; width: 34px; height: 40px; border: 1px dashed var(--ink); opacity: .5; }
 .note p { margin: 0 2.6rem .8rem 0; font-style: italic; }
-.note .who { font: 1.9rem/1 var(--script); color: var(--red); }
+.note .who { font: 1.9rem/1 var(--script); color: var(--ink); }
 
 /* Dúvidas */
-.faq details { border-bottom: 1px solid rgb(43 54 64 / .2); padding: .9rem 0; }
+.faq details { border-bottom: 1px solid rgb(10 11 20 / .2); padding: .9rem 0; }
 .faq summary { cursor: pointer; font-size: 1.1rem; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-.faq summary::after { content: "+"; color: var(--red); font-size: 1.4rem; line-height: 1; }
+.faq summary::after { content: "+"; color: var(--ink); font-size: 1.4rem; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
 .faq p { margin: .5rem 0 0; color: var(--ink); }
 
 /* Pix */
 dialog { border: none; padding: 0; max-width: min(420px, calc(100vw - 32px)); width: 100%; background: var(--paper); color: var(--ink); }
-dialog::backdrop { background: rgb(43 54 64 / .6); }
+dialog::backdrop { background: rgb(40 54 88 / .6); }
 .dlg { padding: 1.6rem; display: grid; gap: .8rem; text-align: center; }
-.dlg h3 { font: 2.6rem/1.1 var(--script); color: var(--red); }
+.dlg h3 { font: 2.6rem/1.1 var(--script); color: var(--ink); }
 .qr { background: #fff; padding: 12px; width: 224px; height: 224px; margin: 0 auto; }
 .qr img, .qr canvas { display: block; width: 200px; height: 200px; }
 .code { font-family: ui-monospace, Menlo, monospace; font-size: .72rem; word-break: break-all; background: #fff; border: 1px solid var(--line); padding: .6rem; text-align: left; max-height: 5.5rem; overflow: auto; user-select: all; }
 .dlg .actions { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
 
-footer { background: var(--blue); text-align: center; padding-block: 3rem 3.5rem; }
+footer { background: var(--beige); color: var(--ink); border-top: 1px solid rgb(10 11 20 / .12); text-align: center; padding-block: 3rem 3.5rem; }
 footer img { width: 120px; height: auto; }
-footer .names { font: 3.4rem/1 var(--script); color: var(--red); margin: .2rem 0 .4rem; padding-top: .15em; }
+footer .names { font: 3.4rem/1 var(--script); color: var(--ink); margin: .2rem 0 .4rem; padding-top: .15em; }
 footer p { margin: 0; }
 
 @media (max-width: 760px) {
   body { font-size: 18px; }
-  .hero .wrap, .save, .story { grid-template-columns: 1fr; }
-  .hero .photo { width: 78%; margin-top: .5rem; }
+  .save, .story { grid-template-columns: 1fr; }
   .story .pics { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .story .pics .polaroid { position: relative; width: auto; top: auto; left: auto; right: auto; }
   .story h2 { text-align: center; }
@@ -202,9 +233,51 @@ footer p { margin: 0; }
   .mapbox { grid-template-columns: 1fr; }
   .star { width: 30px; height: 30px; }
 }
+/* Granulado suave no fundo */
+body, .blue, .hero, nav.top, footer, .ticket, .card, .stamp-in, .note, .mapbox, .free, .countdown div { background-image: var(--grain); }
+/* Tela de entrada com música */
+.entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; padding: 1.2rem; background: rgb(10 11 20 / .45); transition: opacity .5s ease, visibility .5s; }
+.entrada .caixa { background: var(--paper) var(--grain); width: min(400px, 100%); padding: 2rem 1.6rem 1.6rem; box-shadow: 0 14px 40px rgb(10 11 20 / .35); outline: 1px solid var(--ink); outline-offset: -9px; }
+.entrada.saiu { opacity: 0; visibility: hidden; }
+.entrada img { width: 90px; height: auto; display: block; margin: 0 auto .4rem; }
+.entrada h1 { font: 2.6rem/1.05 var(--script); color: var(--ink); padding-top: .15em; }
+.entrada p.pergunta { margin: .6rem 0 1.4rem; }
+.entrada .botoes { display: grid; gap: .5rem; }
+body.trancado { overflow: hidden; }
+.som { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 10px rgb(10 11 20 / .18); }
+.som svg { width: 22px; height: 22px; }
+.som .off { display: none; }
+.som[aria-pressed="false"] .on { display: none; }
+.som[aria-pressed="false"] .off { display: block; }
+#ytplayer { position: fixed; left: -9999px; top: 0; width: 200px; height: 113px; }
+@media (prefers-reduced-motion: reduce) { .entrada { transition: none; } }
+/* Títulos no alfabeto da Julia, só em maiúsculas */
+h1, h2, h3, .group, .note .who, footer .names, .ticket .mono { text-transform: uppercase; }
+.dlg h3, .entrada h1 { text-transform: uppercase; }
+/* Alguns títulos em azul */
+h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
+#presentes h2, .bilhete h2 { color: var(--beige); }
+.bilhete h2 { color: var(--title); }
 </style>
 </head>
-<body>
+<body class="trancado">
+
+<div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entradaTitulo">
+  <div class="caixa">
+    <img src="img/andorinha-logo.png" alt="">
+    <h1 id="entradaTitulo">Que bom que você veio!</h1>
+    <p class="pergunta">Quer ouvir “Exagerado”, do Cazuza, enquanto vê o nosso site?</p>
+    <div class="botoes">
+      <button class="btn" type="button" id="entrar">Sim, com música ♪</button>
+      <button class="btn ghost" type="button" id="semMusica">Entrar sem música</button>
+    </div>
+  </div>
+</div>
+<button class="som" type="button" id="som" aria-pressed="true" aria-label="Música tocando. Toque para pausar" hidden>
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+<div id="ytplayer" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="estrela" viewBox="0 0 100 100"><path fill="currentColor" d="M52 2 L58 38 L80 14 L64 44 L98 52 L62 58 L76 88 L54 64 L46 98 L42 62 L16 84 L36 56 L2 46 L38 42 L20 12 L46 36 Z"/></symbol>
@@ -214,7 +287,7 @@ footer p { margin: 0; }
 
 <nav class="top" aria-label="Seções">
   <div class="wrap">
-    <a class="logo" href="#inicio"><img src="img/andorinha-logo.png" alt="">J &amp; C</a>
+    <a class="logo" href="#inicio" aria-label="Início"><img src="img/andorinha-logo.png" alt=""></a>
     <a href="#historia">Nossa história</a>
     <a href="#casamento">O casamento</a>
     <a href="#fotos">Fotos</a>
@@ -224,32 +297,31 @@ footer p { margin: 0; }
   </div>
 </nav>
 
-<header class="hero" id="inicio">
-  <div class="wrap">
-    <div class="intro">
-      <img class="logo-big" src="img/andorinha-logo.png" alt="Andorinha levando uma carta no bico">
-      <p class="kicker">Uma carta de amor de</p>
-      <h1>Julia <span>e</span> Cleiton</h1>
-      <p class="when">21 · 08 · 2027</p>
-      <p class="where">Vamos nos casar!</p>
-      <div class="countdown" aria-live="off">
-        <div><b id="cd-d">000</b><span>dias</span></div>
-        <div><b id="cd-h">00</b><span>horas</span></div>
-        <div><b id="cd-m">00</b><span>min</span></div>
-        <div><b id="cd-s">00</b><span>seg</span></div>
-      </div>
-      <div class="actions">
-        <a class="btn" href="#rsvp">Confirmar presença</a>
-        <a class="btn ghost" href="#presentes">Presentes</a>
-      </div>
-    </div>
-    <figure class="polaroid photo">
-      <img src="img/fotos/abraco.webp" alt="Júlia e Cleiton abraçados">
-      <figcaption>nós dois</figcaption>
-      <span class="star" style="right:-18px;bottom:20px"><svg><use href="#estrela"/></svg></span>
-    </figure>
-  </div>
+<header class="cover" id="inicio">
+  <img src="img/fotos/capa.webp" srcset="img/fotos/capa-960.webp 960w, img/fotos/capa.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Julia e Cleiton, rosto com rosto, na praia. Julia e Cleiton vão se casar!">
 </header>
+
+<section class="hero" id="contagem">
+  <div class="wrap narrow">
+    <p class="kicker">Falta pouco</p>
+    <p class="when">21 · 08 · 2027</p>
+    <p class="where">Jardim Odhara, Pampulha, Belo Horizonte</p>
+    <div class="countdown" aria-live="off">
+      <div><b id="cd-d">000</b><span>dias</span></div>
+      <div><b id="cd-h">00</b><span>horas</span></div>
+      <div><b id="cd-m">00</b><span>min</span></div>
+      <div><b id="cd-s">00</b><span>seg</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="#rsvp">Confirmar presença</a>
+      <a class="btn ghost" href="#presentes">Presentes</a>
+    </div>
+  </div>
+  <picture class="data-praia">
+    <source media="(max-width: 700px)" srcset="img/fotos/data-praia-mobile.webp">
+    <img src="img/fotos/data-praia.webp" width="1366" height="765" alt="Foto de Julia e Cleiton num envelope, na praia, ao lado de um cartão: Agosto 21, 2027. Feitos um pro outro, feitos pra durar. Cleiton e Julia." loading="lazy">
+  </picture>
+</section>
 
 <section id="data">
   <div class="wrap save">
@@ -260,29 +332,29 @@ footer p { margin: 0; }
       <p>Sábado, às 16h30</p>
       <div class="sep"></div>
       <p>Jardim Odhara<br>Pampulha, Belo Horizonte</p>
-      <p class="mono">J &amp; C</p>
+      <img class="mono" src="img/andorinha-logo.png" alt="Andorinha">
     </div>
     <div class="letter">
-      <h3>Escrevi uma carta de amor guiado pelas estrelas</h3>
-      <p>Depois de tantos encontros, viagens e risadas, chegou a hora de dizer sim. E queremos você lá, perto da gente, nesse dia.</p>
+      <h3>De tanto sermos amigos, acabamos nos apaixonando. Agora vamos dizer sim, e queremos você lá.</h3>
     </div>
   </div>
 </section>
 
-<section class="blue" id="historia">
-  <span class="star" style="left:6%;top:40px"><svg><use href="#estrela"/></svg></span>
-  <div class="wrap story">
-    <div class="text">
-      <h2>Nossa história</h2>
-      <p class="kicker" style="margin:.4rem 0 1.2rem">Era uma vez...</p>
-      <p>uma menina aventureira que jurou fugir do amor e um menino de coração gentil, que preferia um bom filme a qualquer aventura.</p>
-      <p>Aos 14 anos, começaram a conversar e nunca mais pararam. Nove anos, muitos filmes e incontáveis passeios na Praça da Liberdade depois, a conversa continua, e agora ganha um novo capítulo.</p>
-      <p><em>E eles viverão curiosos para sempre.</em></p>
-    </div>
-    <div class="pics">
-      <figure class="polaroid p1"><img src="img/fotos/selfie.webp" alt="Júlia e Cleiton numa selfie"><figcaption>bom dia</figcaption></figure>
-      <figure class="polaroid p2"><img src="img/fotos/noite.webp" alt="Julia e Cleiton abraçados num bar à noite"><figcaption>nossas noites</figcaption></figure>
-    </div>
+<section class="historia" id="historia">
+  <div class="hist-foto">
+    <img src="img/fotos/pb.webp" alt="Cleiton e Julia rindo juntos, em preto e branco" loading="lazy">
+  </div>
+  <div class="hist-lua">
+    <article class="bilhete">
+      <svg class="clipe" viewBox="0 0 40 110" aria-hidden="true"><path d="M14 100V18a8 8 0 0 1 16 0v74a12 12 0 0 1-24 0V24" fill="none" stroke="#8d8d8d" stroke-width="3" stroke-linecap="round"/></svg>
+      <h2>Era uma vez...</h2>
+      <p>Num reino muito, muito distante... do centro de Belo Horizonte, chamado Barreiro, um menino chamado Cleiton. Cresceu brincando sozinho e descobrindo o mundo no próprio ritmo. Tímido e organizado, só perdia a compostura diante de uma equação bonita ou de um jogo de futebol.</p>
+      <p>No mesmo reino vivia Júlia, uma menina aventureira que andava descalça pelo quintal, fazendo perguntas que ninguém sabia responder. Apaixonada pelos estudos, decidiu que o amor ficaria para depois. De preferência, para nunca.</p>
+      <p>Aos 14 anos, os dois estudavam na mesma escola para entrar no Cefet. Um dia, Cleiton mandou uma mensagem no WhatsApp, e a conversa nunca mais parou. Aprovados em campi diferentes, durante três anos ele atravessou a cidade uma vez por semana para encontrá-la. Falavam de ciência, das matérias difíceis e do cabelo dela. Nunca do óbvio.</p>
+      <p>Em 2015, Cleiton confessou que estava apaixonado. Júlia, que nunca para de falar, ficou em silêncio. Mas é impossível resistir à pessoa mais gentil que ela já conheceu, e, perto da formatura, ela se rendeu. Começaram a namorar.</p>
+      <p>Vieram cinemas, passeios na Praça da Liberdade, faculdades, provas difíceis e formaturas. Hoje, o engenheiro calcula como, a bióloga pergunta por quê, e os dois continuam trocando curiosidades como aos 14 anos.</p>
+      <p>Agora, o reino inteiro está convocado para celebrar essa história. <em>E eles viverão curiosos para sempre.</em></p>
+    </article>
   </div>
 </section>
 
@@ -372,7 +444,7 @@ footer p { margin: 0; }
     <div class="head">
       <p class="kicker">Lista de presentes <span class="sample">valores de exemplo</span></p>
       <h2>Presentes</h2>
-      <p class="fine" style="color:var(--ink)">Sua presença é o nosso maior presente. Se quiser nos mimar, escolha um item e pague por Pix ou cartão. O valor vai direto para os noivos.</p>
+      <p class="fine">Sua presença é o nosso maior presente. Se quiser nos mimar, escolha um item e pague por Pix ou cartão. O valor vai direto para os noivos.</p>
     </div>
     <div class="jump">
       <a class="btn" href="#casa">Para a nossa casa</a>
@@ -433,7 +505,7 @@ footer p { margin: 0; }
   <form class="dlg" id="quemForm" novalidate>
     <p class="kicker">Presente</p>
     <h3 id="quemTitle"></h3>
-    <p id="quemValue" style="margin:0;font-size:1.4rem;font-weight:600;color:var(--red)"></p>
+    <p id="quemValue" style="margin:0;font-size:1.4rem;font-weight:600;color:var(--ink)"></p>
     <label for="q-nome" style="text-align:left">Seu nome
       <input id="q-nome" autocomplete="name" placeholder="Para sabermos quem nos presenteou">
     </label>
@@ -452,7 +524,7 @@ footer p { margin: 0; }
   <div class="dlg">
     <p class="kicker">Presente via Pix</p>
     <h3 id="pixTitle"></h3>
-    <p id="pixValue" style="margin:0;font-size:1.4rem;font-weight:600;color:var(--red)"></p>
+    <p id="pixValue" style="margin:0;font-size:1.4rem;font-weight:600;color:var(--ink)"></p>
     <div class="qr" id="qr"></div>
     <p class="fine" style="margin:0">Abra o app do seu banco, escolha Pix e leia o QR Code. Ou copie o código abaixo e use o Pix copia e cola.</p>
     <div class="code" id="pixCode"></div>
@@ -727,6 +799,38 @@ document.getElementById("freeBtn").onclick = () => {
   if (!v || v < 1) { inp.focus(); inp.placeholder = "Digite um valor"; return; }
   perguntarQuem("Presente livre", Math.round(v * 100) / 100, "pix");
 };
+</script>
+<script>
+/* Música: Exagerado (Cazuza), áudio oficial no YouTube. Começa quando o convidado toca em "Sim, com música"
+   (os navegadores não deixam tocar som sozinho ao abrir a página).
+   Pop-up pergunta se o visitante quer ouvir; o botão no canto liga e desliga depois. */
+(function () {
+  var VIDEO = "szts-5Zs5_8";
+  var player = null, pronto = false, querTocar = false;
+  var entrada = document.getElementById("entrada"), som = document.getElementById("som");
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("ytplayer", {
+      videoId: VIDEO, width: 200, height: 113,
+      playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: VIDEO },
+      events: {
+        onReady: function () { pronto = true; player.setVolume(70); if (querTocar) tocar(); else if (entrada.classList.contains("saiu")) { som.hidden = false; marcar(false); } },
+        onError: function () { som.hidden = true; }
+      }
+    });
+  };
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+  function tocar() { if (pronto) { player.playVideo(); som.hidden = false; marcar(true); } }
+  function marcar(on) { som.setAttribute("aria-pressed", on ? "true" : "false"); som.setAttribute("aria-label", on ? "Música tocando. Toque para pausar" : "Música pausada. Toque para tocar"); }
+  function fechar() { entrada.classList.add("saiu"); document.body.classList.remove("trancado"); }
+  document.getElementById("entrar").addEventListener("click", function () { querTocar = true; tocar(); fechar(); });
+  document.getElementById("semMusica").addEventListener("click", function () { fechar(); if (pronto) { som.hidden = false; marcar(false); } else { querTocar = false; } });
+  som.addEventListener("click", function () {
+    if (!pronto) return;
+    if (player.getPlayerState() === 1) { player.pauseVideo(); marcar(false); } else { player.playVideo(); marcar(true); }
+  });
+})();
 </script>
 </body>
 </html>
