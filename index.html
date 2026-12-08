@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: álbum de recortes. Faixas azul-claras alternam com papel bege; fotos como polaroides com fita; detalhes em vermelho. Visual único, sem modo escuro. */
+@font-face { font-family: "Letra a Mao"; src: url("fonts/LetraAMao-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Im Feel English"; src: url("fonts/ImFeelEnglish-Regular.ttf") format("truetype"), url("fonts/ImFeelEnglish-Regular.otf") format("opentype"); font-display: swap; }
 :root {
   --blue: #a9bfca;
   --blue-deep: #8ea9b6;
@@ -22,8 +24,8 @@
   --line: #d9d2bd;
   --sample-bg: #fff1c9;
   --sample-fg: #6b4e12;
-  --script: "Mrs Saint Delafield", "Snell Roundhand", "Apple Chancery", cursive;
-  --serif: "EB Garamond", "Garamond", "Times New Roman", serif;
+  --script: "Letra a Mao", "Mrs Saint Delafield", cursive;
+  --serif: "Im Feel English", "EB Garamond", "Garamond", serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -55,7 +57,7 @@ section { padding-block: 4.5rem; position: relative; }
 /* Polaroide com fita */
 .polaroid { background: #fffdf7; padding: 10px 10px 34px; box-shadow: 0 6px 18px rgb(43 54 64 / .18); position: relative; margin: 0; max-width: 100%; }
 .polaroid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
-.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--script); font-size: 1.6rem; color: var(--ink); line-height: 1.2; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); line-height: 1.2; }
 .polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgb(241 237 223 / .8); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
 
 /* Navegação */
