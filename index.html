@@ -216,12 +216,40 @@ footer p { margin: 0; }
 }
 /* Granulado suave no fundo */
 body, .blue, .hero, nav.top, footer, .ticket, .card, .stamp-in, .note, .mapbox, .free, .countdown div { background-image: var(--grain); }
-.trilha { max-width: 420px; margin: 2.2rem auto 0; }
-.trilha .kicker { margin-bottom: .5rem; }
-.trilha iframe { display: block; border: 0; border-radius: 12px; }
+/* Tela de entrada com música */
+.entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; padding: 2rem; background: var(--beige) var(--grain); transition: opacity .7s ease, visibility .7s; }
+.entrada.saiu { opacity: 0; visibility: hidden; }
+.entrada img { width: 130px; height: auto; display: block; margin: 0 auto .4rem; }
+.entrada h1 { font: clamp(3.4rem, 13vw, 5.6rem)/1 var(--script); color: var(--ink); padding-top: .15em; }
+.entrada .when { letter-spacing: .3em; text-transform: uppercase; margin: .8rem 0 1.8rem; }
+.entrada .btn { min-width: 220px; }
+.entrada .fine { margin-top: 1rem; }
+body.trancado { overflow: hidden; }
+.som { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 10px rgb(10 11 20 / .18); }
+.som svg { width: 22px; height: 22px; }
+.som .off { display: none; }
+.som[aria-pressed="false"] .on { display: none; }
+.som[aria-pressed="false"] .off { display: block; }
+#ytplayer { position: fixed; left: -9999px; top: 0; width: 200px; height: 113px; }
+@media (prefers-reduced-motion: reduce) { .entrada { transition: none; } }
 </style>
 </head>
-<body>
+<body class="trancado">
+
+<div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entradaTitulo">
+  <div>
+    <img src="img/andorinha-logo.png" alt="">
+    <h1 id="entradaTitulo">Julia e Cleiton</h1>
+    <p class="when">21 · 08 · 2027</p>
+    <button class="btn" type="button" id="entrar">Abrir o convite</button>
+    <p class="fine">Com música: Exagerado, de Cazuza ♪</p>
+  </div>
+</div>
+<button class="som" type="button" id="som" aria-pressed="true" aria-label="Música tocando. Toque para pausar" hidden>
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+<div id="ytplayer" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="estrela" viewBox="0 0 100 100"><path fill="currentColor" d="M52 2 L58 38 L80 14 L64 44 L98 52 L62 58 L76 88 L54 64 L46 98 L42 62 L16 84 L36 56 L2 46 L38 42 L20 12 L46 36 Z"/></symbol>
@@ -261,10 +289,6 @@ body, .blue, .hero, nav.top, footer, .ticket, .card, .stamp-in, .note, .mapbox, 
     <div class="actions">
       <a class="btn" href="#rsvp">Confirmar presença</a>
       <a class="btn ghost" href="#presentes">Presentes</a>
-    </div>
-    <div class="trilha">
-      <p class="kicker">Nossa trilha · aperte o play</p>
-      <iframe title="Exagerado, de Cazuza, no Spotify" src="https://open.spotify.com/embed/track/2BGdeZQd7JEkLi1K8xsNNm?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
   </div>
 </section>
@@ -745,6 +769,38 @@ document.getElementById("freeBtn").onclick = () => {
   if (!v || v < 1) { inp.focus(); inp.placeholder = "Digite um valor"; return; }
   perguntarQuem("Presente livre", Math.round(v * 100) / 100, "pix");
 };
+</script>
+<script>
+/* Música: Exagerado (Cazuza), áudio oficial no YouTube. Começa quando o convidado toca em "Abrir o convite"
+   (os navegadores não deixam tocar som sozinho ao abrir a página). */
+(function () {
+  var VIDEO = "szts-5Zs5_8";
+  var player = null, pronto = false, querTocar = false;
+  var entrada = document.getElementById("entrada"), som = document.getElementById("som");
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("ytplayer", {
+      videoId: VIDEO, width: 200, height: 113,
+      playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: VIDEO },
+      events: {
+        onReady: function () { pronto = true; player.setVolume(70); if (querTocar) tocar(); },
+        onError: function () { som.hidden = true; }
+      }
+    });
+  };
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+  function tocar() { if (pronto) { player.playVideo(); som.hidden = false; marcar(true); } }
+  function marcar(on) { som.setAttribute("aria-pressed", on ? "true" : "false"); som.setAttribute("aria-label", on ? "Música tocando. Toque para pausar" : "Música pausada. Toque para tocar"); }
+  document.getElementById("entrar").addEventListener("click", function () {
+    querTocar = true; tocar();
+    entrada.classList.add("saiu"); document.body.classList.remove("trancado");
+  });
+  som.addEventListener("click", function () {
+    if (!pronto) return;
+    if (player.getPlayerState() === 1) { player.pauseVideo(); marcar(false); } else { player.playVideo(); marcar(true); }
+  });
+})();
 </script>
 </body>
 </html>
