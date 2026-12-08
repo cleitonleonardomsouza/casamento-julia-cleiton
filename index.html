@@ -203,6 +203,8 @@ input, select, textarea { font: 400 1.05rem var(--serif); color: var(--ink); bac
 .note::after { content: ""; position: absolute; top: 10px; right: 10px; width: 34px; height: 40px; border: 1px dashed var(--ink); opacity: .5; }
 .note p { margin: 0 2.6rem .8rem 0; font-style: italic; }
 .note .who { font: 1.9rem/1 var(--script); color: var(--ink); }
+.note .apagar { margin-top: .7rem; background: none; border: 0; padding: .3rem 0; font: 500 .7rem/1 var(--serif); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.note .apagar[data-certeza] { color: var(--red); }
 
 /* Dúvidas */
 .faq details { border-bottom: 1px solid rgb(10 11 20 / .2); padding: .9rem 0; }
@@ -666,12 +668,28 @@ document.getElementById("rsvpForm").addEventListener("submit", e => {
 
 /* Mural de recados */
 const wall = document.getElementById("wall");
+/* Quem escreveu um recado pode apagá-lo: o navegador guarda uma chave secreta de cada recado enviado daqui. */
+function meusRecados() { try { return JSON.parse(localStorage.getItem("meusRecados") || "{}"); } catch (_) { return {}; } }
+function guardarRecado(id, chave) { const m = meusRecados(); m[id] = chave; try { localStorage.setItem("meusRecados", JSON.stringify(m)); } catch (_) {} }
+function esquecerRecado(id) { const m = meusRecados(); delete m[id]; try { localStorage.setItem("meusRecados", JSON.stringify(m)); } catch (_) {} }
+function novoCodigo() { const a = new Uint8Array(12); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, "0")).join(""); }
 function addNote(r, first) {
   const n = document.createElement("article");
   n.className = "note";
   n.innerHTML = `<p></p><div class="who"></div>`;
   n.querySelector("p").textContent = r.texto;
   n.querySelector(".who").textContent = r.nome;
+  const chave = r.id && meusRecados()[r.id];
+  if (chave) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "apagar"; b.textContent = "Apagar meu recado";
+    b.addEventListener("click", () => {
+      if (!b.dataset.certeza) { b.dataset.certeza = "1"; b.textContent = "Toque de novo para apagar"; return; }
+      b.disabled = true; b.textContent = "Apagando...";
+      enviar({ tipo: "apagar", id: r.id, chave }).then(() => { esquecerRecado(r.id); n.remove(); });
+    });
+    n.appendChild(b);
+  }
   first ? wall.prepend(n) : wall.appendChild(n);
 }
 if (CONFIG.planilha) {
@@ -685,8 +703,10 @@ document.getElementById("msgForm").addEventListener("submit", e => {
   const ok = document.getElementById("msgOk");
   ok.hidden = false;
   if (!nome.value.trim() || !texto.value.trim()) { ok.textContent = "Escreva seu nome e o recado."; (nome.value.trim() ? texto : nome).focus(); return; }
-  addNote({ nome: nome.value.trim(), texto: texto.value.trim() }, true);
-  enviar({ tipo: "recado", nome: nome.value.trim(), texto: texto.value.trim() });
+  const id = novoCodigo(), chave = novoCodigo();
+  guardarRecado(id, chave);
+  addNote({ id, nome: nome.value.trim(), texto: texto.value.trim() }, true);
+  enviar({ tipo: "recado", id, chave, nome: nome.value.trim(), texto: texto.value.trim() });
   ok.textContent = CONFIG.planilha ? "Recado colocado no mural. Obrigado!" : "Recado colocado no mural. Obrigado! (Prévia: ele some quando a página recarrega.)";
   texto.value = "";
 });
