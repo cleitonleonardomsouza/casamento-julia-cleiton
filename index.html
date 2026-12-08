@@ -260,6 +260,11 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
 .bilhete h2 { color: var(--title); }
 .save .letter h3.frase-mao { margin: 0; }
 .save .letter h3.frase-mao img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+/* Títulos escritos à mão pela Julia (imagens) */
+img.mao { display: inline-block; width: auto; max-width: 100%; height: .85em; object-fit: contain; vertical-align: baseline; }
+h3 img.mao { height: .85em; }
+.group img.mao { height: .85em; }
+.bilhete h2 img.mao { height: .9em; }
 </style>
 </head>
 <body class="trancado">
@@ -337,7 +342,7 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
       <img class="mono" src="img/andorinha-logo.png" alt="Andorinha">
     </div>
     <div class="letter">
-      <h3 class="frase-mao"><img src="img/frase-manuscrita.png" width="1100" height="396" alt="Primeiro fomos amigos. Depois melhores amigos. Um dia percebemos que era amor, e agora queremos você no nosso sim!"></h3>
+      <h3 class="frase-mao"><img src="img/frase-manuscrita.png" width="1707" height="685" alt="Primeiro fomos amigos. Depois melhores amigos. Um dia percebemos que era amor, e agora queremos você no nosso sim!"></h3>
     </div>
   </div>
 </section>
@@ -349,7 +354,7 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
   <div class="hist-lua">
     <article class="bilhete">
       <svg class="clipe" viewBox="0 0 40 110" aria-hidden="true"><path d="M14 100V18a8 8 0 0 1 16 0v74a12 12 0 0 1-24 0V24" fill="none" stroke="#8d8d8d" stroke-width="3" stroke-linecap="round"/></svg>
-      <h2>Era uma vez...</h2>
+      <h2><img class="mao" src="img/mao/era-uma-vez.png" width="946" height="140" alt="Era uma vez"></h2>
       <p>Num reino muito, muito distante... do centro de Belo Horizonte, chamado Barreiro, um menino chamado Cleiton. Cresceu brincando sozinho e descobrindo o mundo no próprio ritmo. Tímido e organizado, só perdia a compostura diante de uma equação bonita ou de um jogo de futebol.</p>
       <p>No mesmo reino vivia Júlia, uma menina aventureira que andava descalça pelo quintal, fazendo perguntas que ninguém sabia responder. Apaixonada pelos estudos, decidiu que o amor ficaria para depois. De preferência, para nunca.</p>
       <p>Aos 14 anos, os dois estudavam na mesma escola para entrar no Cefet. Um dia, Cleiton mandou uma mensagem no WhatsApp, e a conversa nunca mais parou. Aprovados em campi diferentes, durante três anos ele atravessou a cidade uma vez por semana para encontrá-la. Falavam de ciência, das matérias difíceis e do cabelo dela. Nunca do óbvio.</p>
@@ -364,22 +369,22 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
   <div class="wrap">
     <div class="head">
       <p class="kicker">O grande dia</p>
-      <h2>Sobre o casamento</h2>
+      <h2><img class="mao" src="img/mao/sobre-o-casamento.png" width="1242" height="122" alt="Sobre o casamento"></h2>
     </div>
     <div class="about">
       <div class="item">
         <svg><use href="#estrela"/></svg>
-        <h3>A cerimônia</h3>
+        <h3><img class="mao" src="img/mao/a-cerimonia.png" width="700" height="140" alt="A cerimônia"></h3>
         <p>Sábado, 21 de agosto de 2027, às 16h30, no Jardim Odhara, na Pampulha.</p>
       </div>
       <div class="item">
         <svg><use href="#estrela"/></svg>
-        <h3>A festa</h3>
+        <h3><img class="mao" src="img/mao/a-festa.png" width="455" height="95" alt="A festa"></h3>
         <p>A partir das 17h30, a celebração continua no mesmo lugar, com música, brindes e muita dança.</p>
       </div>
       <div class="item">
         <svg><use href="#estrela"/></svg>
-        <h3>Traje</h3>
+        <h3><img class="mao" src="img/mao/traje.png" width="340" height="124" alt="Traje"></h3>
         <p>Esporte fino. Agosto em BH costuma esfriar à noite, então leve um casaco.</p>
       </div>
     </div>
@@ -396,7 +401,7 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
   <div class="wrap">
     <div class="head">
       <p class="kicker">Galeria</p>
-      <h2>Nossos momentos</h2>
+      <h2><img class="mao" src="img/mao/nossos-momentos.png" width="1058" height="119" alt="Nossos momentos"></h2>
     </div>
     <div class="gallery">
       <figure class="polaroid"><img src="img/fotos/selfie.webp" alt="Selfie juntos" loading="lazy"><figcaption>bom dia</figcaption></figure>
@@ -412,7 +417,7 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
     <div class="card">
       <div class="head" style="margin-bottom:1.6rem">
         <p class="kicker">Confirmação de presença</p>
-        <h2>Você vem?</h2>
+        <h2><img class="mao" src="img/mao/voce-vem.png" width="667" height="127" alt="Você vem?"></h2>
         <p class="fine">Por favor, confirme até <strong>22 de julho de 2027</strong>.</p>
       </div>
       <form id="rsvpForm" novalidate>
@@ -452,9 +457,9 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
       <a class="btn" href="#casa">Para a nossa casa</a>
       <a class="btn ghost" href="#luademel">Lua de mel</a>
     </div>
-    <h3 class="group" id="casa">Para a nossa casa</h3>
+    <h3 class="group" id="casa"><img class="mao" src="img/mao/para-nossa-casa.png" width="946" height="118" alt="Para nossa casa"></h3>
     <div class="gifts casa" id="giftsCasa"></div>
-    <h3 class="group" id="luademel">Para a lua de mel</h3>
+    <h3 class="group" id="luademel"><img class="mao" src="img/mao/para-lua-de-mel.png" width="1102" height="139" alt="Para lua de mel"></h3>
     <div class="gifts lua" id="gifts"></div>
     <div class="free">
       <label for="f-valor">Prefere outro valor? (R$)
@@ -469,7 +474,7 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
   <div class="wrap">
     <div class="head">
       <p class="kicker">Mural</p>
-      <h2>Deixe um recado</h2>
+      <h2><img class="mao" src="img/mao/deixe-um-recado.png" width="1171" height="154" alt="Deixe um recado"></h2>
       <p class="fine">Escreva uma mensagem para os noivos. Ela aparece aqui no mural.</p>
     </div>
     <div class="wall" id="wall"></div>
@@ -492,7 +497,7 @@ h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
   <div class="wrap narrow">
     <div class="head">
       <p class="kicker">Perguntas frequentes <span class="sample">exemplo</span></p>
-      <h2>Dúvidas</h2>
+      <h2><img class="mao" src="img/mao/duvidas.png" width="612" height="126" alt="Dúvidas"></h2>
     </div>
     <div class="faq">
       <details><summary>Posso levar acompanhante?</summary><p>Preparamos tudo com muito carinho para receber as pessoas indicadas no convite. Para nos ajudar a organizar cada detalhe, pedimos que confirmem a presença de todos que vão, incluindo acompanhantes, cônjuges e filhos, com o nome de cada um.</p></details>
