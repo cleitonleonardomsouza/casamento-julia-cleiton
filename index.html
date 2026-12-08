@@ -89,7 +89,12 @@ nav.top .logo { margin-right: auto; display: flex; align-items: center; gap: .4r
 nav.top .logo img { width: 46px; height: auto; display: block; }
 
 /* Capa: foto com os nomes */
-.cover { background: var(--blue-deep); line-height: 0; }
+.cover { background: var(--blue-deep); line-height: 0; position: relative; }
+.cover-nomes { display: none; }
+@media (max-width: 700px) {
+  .cover img { height: calc(100svh - 60px); max-height: none; object-position: center 30%; }
+  .cover-nomes { display: block; position: absolute; left: 0; right: 0; bottom: 9%; margin: 0; text-align: center; color: #fff; font: 10.5vw/1 var(--script); white-space: nowrap; text-transform: uppercase; text-shadow: 0 2px 14px rgb(0 0 0 / .45); padding-inline: 1rem; }
+}
 .cover img { display: block; width: 100%; height: auto; max-height: calc(100svh - 50px); object-fit: cover; object-position: center 40%; }
 /* Contagem regressiva */
 .data-praia img { display: block; width: 100%; height: auto; margin-top: 3.8rem; }
@@ -305,7 +310,11 @@ h3 img.mao { height: .85em; }
 </nav>
 
 <header class="cover" id="inicio">
-  <img src="img/fotos/capa.webp" srcset="img/fotos/capa-960.webp 960w, img/fotos/capa.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Julia e Cleiton, rosto com rosto, na praia. Julia e Cleiton vão se casar!">
+  <picture>
+    <source media="(max-width: 700px)" srcset="img/fotos/capa-vertical.webp" width="1168" height="1760">
+    <img src="img/fotos/capa.webp" srcset="img/fotos/capa-960.webp 960w, img/fotos/capa.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Julia e Cleiton, rosto com rosto, na praia. Julia e Cleiton vão se casar!">
+  </picture>
+  <p class="cover-nomes" aria-hidden="true">Cleiton e Júlia</p>
 </header>
 
 <section class="hero" id="contagem">
