@@ -7,7 +7,7 @@
 const ABAS = {
   "Confirmados_site":  ["Data", "Nome", "Vai?", "Acompanhantes (qtd)", "Nomes dos acompanhantes", "WhatsApp"],
   "Presentes_site": ["Data", "Quem deu", "Presente", "Valor (R$)", "Forma", "Recado"],
-  "Recados_site":   ["Data", "Nome", "Recado"]
+  "Recados_site":   ["Data", "Nome", "Recado", "Código", "Chave (não mexer)"]
 };
 
 function aba(nome) {
@@ -41,7 +41,17 @@ function doPost(e) {
       aba("Presentes_site").appendRow([agora, limpa(d.nome, 120), limpa(d.presente, 120),
         Number(d.valor) || 0, d.forma === "cartao" ? "Cartão" : "Pix", limpa(d.recado, 500)]);
     } else if (d.tipo === "recado") {
-      aba("Recados_site").appendRow([agora, limpa(d.nome, 120), limpa(d.texto, 500)]);
+      aba("Recados_site").appendRow([agora, limpa(d.nome, 120), limpa(d.texto, 500), limpa(d.id, 40), limpa(d.chave, 40)]);
+    } else if (d.tipo === "apagar") {
+      // Só apaga se o código e a chave secreta baterem (só quem escreveu tem a chave).
+      const sh = aba("Recados_site");
+      const n = sh.getLastRow();
+      if (n > 1 && d.id && d.chave) {
+        const linhas = sh.getRange(2, 4, n - 1, 2).getValues();
+        for (let i = linhas.length - 1; i >= 0; i--) {
+          if (String(linhas[i][0]) === String(d.id) && String(linhas[i][1]) === String(d.chave)) { sh.deleteRow(i + 2); break; }
+        }
+      }
     }
     return ContentService.createTextOutput("ok");
   } finally {
@@ -57,9 +67,10 @@ function doGet() {
   const n = sh.getLastRow();
   let lista = [];
   if (n > 1) {
-    lista = sh.getRange(2, 2, n - 1, 2).getValues()
+    if (sh.getLastColumn() < 5) sh.getRange(1, 4, 1, 2).setValues([["Código", "Chave (não mexer)"]]).setFontWeight("bold");
+    lista = sh.getRange(2, 2, n - 1, 3).getValues()
       .filter(r => r[0] && r[1])
-      .map(r => ({ nome: String(r[0]), texto: String(r[1]) }))
+      .map(r => ({ nome: String(r[0]), texto: String(r[1]), id: String(r[2] || "") }))
       .reverse().slice(0, 60);
   }
   return ContentService.createTextOutput(JSON.stringify(lista))
