@@ -22,7 +22,8 @@
   --beige: #f1eddf;
   --paper: #fbf8ef;
   --red: #7b1a1a; /* só na estrelinha */
-  --accent: #5e7a4a; /* verde dos detalhes */
+  --accent: #283658; /* azul dos detalhes (antes verde) */
+  --title: #283658; /* azul de alguns títulos */
   --ink: #0a0b14;
   --muted: #4a4b57;
   --line: #d9d2bd;
@@ -56,6 +57,8 @@ section { padding-block: 4.5rem; position: relative; }
 #presentes { background: #283658 var(--grain); color: var(--beige); }
 #presentes .head h2, #presentes .group, #presentes .head .kicker, #presentes .head .fine { color: var(--beige); }
 #presentes .head .kicker, #presentes .head .fine { opacity: .85; }
+#presentes .jump .btn { background: var(--beige); color: #283658; border-color: var(--beige); }
+#presentes .jump .btn.ghost { background: transparent; color: var(--beige); }
 /* Detalhes em verde: presentes, recados */
 #presentes .btn, #recados .btn, #presentes .casa .stamp-in .pay button.main { background: var(--accent); border-color: var(--accent); color: var(--beige); }
 #presentes .btn.ghost { background: transparent; color: var(--beige); border-color: var(--beige); }
@@ -63,7 +66,7 @@ section { padding-block: 4.5rem; position: relative; }
 #presentes .casa .stamp-in .pay button, #presentes .casa .stamp-in .pay a { border-color: var(--accent); }
 #presentes .casa .stamp-in .pay button.main { color: var(--beige); }
 #recados .note::after { border-color: var(--accent); }
-#recados h2, #presentes .group { color: inherit; }
+#presentes .group { color: inherit; }
 .stripes { background: repeating-linear-gradient(90deg, rgb(10 11 20 / .07) 0 14px, transparent 14px 30px) var(--beige); }
 .head { text-align: center; margin-bottom: 2.4rem; }
 
@@ -89,8 +92,8 @@ nav.top .logo img { width: 46px; height: auto; display: block; }
 .cover { background: var(--blue-deep); line-height: 0; }
 .cover img { display: block; width: 100%; height: auto; max-height: calc(100svh - 50px); object-fit: cover; object-position: center 40%; }
 /* Contagem regressiva */
-.data-praia img { display: block; width: 100%; height: auto; margin-bottom: 3rem; }
-.hero { background: var(--beige); color: var(--ink); padding-block: 0 3.8rem; text-align: center; overflow: hidden; }
+.data-praia img { display: block; width: 100%; height: auto; margin-top: 3.8rem; }
+.hero { background: var(--beige); color: var(--ink); padding-block: 3.4rem 0; text-align: center; overflow: hidden; }
 .hero .logo-big { width: 120px; height: auto; margin: 0 auto .6rem; display: block; }
 .hero .kicker { color: var(--muted); }
 .hero .when { font-size: 1.3rem; letter-spacing: .3em; text-transform: uppercase; margin: .6rem 0 .2rem; }
@@ -109,7 +112,7 @@ nav.top .logo img { width: 46px; height: auto; display: block; }
 .ticket .date { font-size: 2rem; letter-spacing: .08em; line-height: 1.2; }
 .ticket .sep { width: 60px; height: 1px; background: currentColor; opacity: .6; margin: 1rem auto; }
 .ticket p { margin: .2rem 0; }
-.ticket .mono { font: 3.2rem/1 var(--script); margin-top: .8rem; }
+.ticket .mono { display: block; width: 84px; height: auto; margin: 1rem auto 0; }
 .save .letter { text-align: center; }
 .save .letter h3 { font-family: var(--script); font-size: 3.2rem; color: var(--ink); line-height: 1.1; }
 .save .letter p { margin: .8rem auto 0; max-width: 36ch; }
@@ -251,6 +254,10 @@ body.trancado { overflow: hidden; }
 /* Títulos no alfabeto da Julia, só em maiúsculas */
 h1, h2, h3, .group, .note .who, footer .names, .ticket .mono { text-transform: uppercase; }
 .dlg h3, .entrada h1 { text-transform: uppercase; }
+/* Alguns títulos em azul */
+h2, .about h3, .save .letter h3, footer .names { color: var(--title); }
+#presentes h2, .bilhete h2 { color: var(--beige); }
+.bilhete h2 { color: var(--title); }
 </style>
 </head>
 <body class="trancado">
@@ -295,10 +302,6 @@ h1, h2, h3, .group, .note .who, footer .names, .ticket .mono { text-transform: u
 </header>
 
 <section class="hero" id="contagem">
-  <picture class="data-praia">
-    <source media="(max-width: 700px)" srcset="img/fotos/data-praia-mobile.webp">
-    <img src="img/fotos/data-praia.webp" width="1366" height="765" alt="Foto de Julia e Cleiton num envelope, na praia, ao lado de um cartão: Agosto 21, 2027. Feitos um pro outro, feitos pra durar. Cleiton e Julia." loading="lazy">
-  </picture>
   <div class="wrap narrow">
     <p class="kicker">Falta pouco</p>
     <p class="when">21 · 08 · 2027</p>
@@ -314,6 +317,10 @@ h1, h2, h3, .group, .note .who, footer .names, .ticket .mono { text-transform: u
       <a class="btn ghost" href="#presentes">Presentes</a>
     </div>
   </div>
+  <picture class="data-praia">
+    <source media="(max-width: 700px)" srcset="img/fotos/data-praia-mobile.webp">
+    <img src="img/fotos/data-praia.webp" width="1366" height="765" alt="Foto de Julia e Cleiton num envelope, na praia, ao lado de um cartão: Agosto 21, 2027. Feitos um pro outro, feitos pra durar. Cleiton e Julia." loading="lazy">
+  </picture>
 </section>
 
 <section id="data">
@@ -325,7 +332,7 @@ h1, h2, h3, .group, .note .who, footer .names, .ticket .mono { text-transform: u
       <p>Sábado, às 16h30</p>
       <div class="sep"></div>
       <p>Jardim Odhara<br>Pampulha, Belo Horizonte</p>
-      <p class="mono">J &amp; C</p>
+      <img class="mono" src="img/andorinha-logo.png" alt="Andorinha">
     </div>
     <div class="letter">
       <h3>Escrevi uma carta de amor guiado pelas estrelas</h3>
