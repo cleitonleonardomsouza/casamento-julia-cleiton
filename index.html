@@ -217,13 +217,13 @@ footer p { margin: 0; }
 /* Granulado suave no fundo */
 body, .blue, .hero, nav.top, footer, .ticket, .card, .stamp-in, .note, .mapbox, .free, .countdown div { background-image: var(--grain); }
 /* Tela de entrada com música */
-.entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; padding: 2rem; background: var(--beige) var(--grain); transition: opacity .7s ease, visibility .7s; }
+.entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center; padding: 1.2rem; background: rgb(10 11 20 / .45); transition: opacity .5s ease, visibility .5s; }
+.entrada .caixa { background: var(--paper) var(--grain); width: min(400px, 100%); padding: 2rem 1.6rem 1.6rem; box-shadow: 0 14px 40px rgb(10 11 20 / .35); outline: 1px solid var(--ink); outline-offset: -9px; }
 .entrada.saiu { opacity: 0; visibility: hidden; }
-.entrada img { width: 130px; height: auto; display: block; margin: 0 auto .4rem; }
-.entrada h1 { font: clamp(3.4rem, 13vw, 5.6rem)/1 var(--script); color: var(--ink); padding-top: .15em; }
-.entrada .when { letter-spacing: .3em; text-transform: uppercase; margin: .8rem 0 1.8rem; }
-.entrada .btn { min-width: 220px; }
-.entrada .fine { margin-top: 1rem; }
+.entrada img { width: 90px; height: auto; display: block; margin: 0 auto .4rem; }
+.entrada h1 { font: 2.6rem/1.05 var(--script); color: var(--ink); padding-top: .15em; }
+.entrada p.pergunta { margin: .6rem 0 1.4rem; }
+.entrada .botoes { display: grid; gap: .5rem; }
 body.trancado { overflow: hidden; }
 .som { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 10px rgb(10 11 20 / .18); }
 .som svg { width: 22px; height: 22px; }
@@ -237,12 +237,14 @@ body.trancado { overflow: hidden; }
 <body class="trancado">
 
 <div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entradaTitulo">
-  <div>
+  <div class="caixa">
     <img src="img/andorinha-logo.png" alt="">
-    <h1 id="entradaTitulo">Julia e Cleiton</h1>
-    <p class="when">21 · 08 · 2027</p>
-    <button class="btn" type="button" id="entrar">Abrir o convite</button>
-    <p class="fine">Com música: Exagerado, de Cazuza ♪</p>
+    <h1 id="entradaTitulo">Que bom que você veio!</h1>
+    <p class="pergunta">Quer ouvir “Exagerado”, do Cazuza, enquanto vê o nosso site?</p>
+    <div class="botoes">
+      <button class="btn" type="button" id="entrar">Sim, com música ♪</button>
+      <button class="btn ghost" type="button" id="semMusica">Entrar sem música</button>
+    </div>
   </div>
 </div>
 <button class="som" type="button" id="som" aria-pressed="true" aria-label="Música tocando. Toque para pausar" hidden>
@@ -771,8 +773,9 @@ document.getElementById("freeBtn").onclick = () => {
 };
 </script>
 <script>
-/* Música: Exagerado (Cazuza), áudio oficial no YouTube. Começa quando o convidado toca em "Abrir o convite"
-   (os navegadores não deixam tocar som sozinho ao abrir a página). */
+/* Música: Exagerado (Cazuza), áudio oficial no YouTube. Começa quando o convidado toca em "Sim, com música"
+   (os navegadores não deixam tocar som sozinho ao abrir a página).
+   Pop-up pergunta se o visitante quer ouvir; o botão no canto liga e desliga depois. */
 (function () {
   var VIDEO = "szts-5Zs5_8";
   var player = null, pronto = false, querTocar = false;
@@ -782,7 +785,7 @@ document.getElementById("freeBtn").onclick = () => {
       videoId: VIDEO, width: 200, height: 113,
       playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: VIDEO },
       events: {
-        onReady: function () { pronto = true; player.setVolume(70); if (querTocar) tocar(); },
+        onReady: function () { pronto = true; player.setVolume(70); if (querTocar) tocar(); else if (entrada.classList.contains("saiu")) { som.hidden = false; marcar(false); } },
         onError: function () { som.hidden = true; }
       }
     });
@@ -792,10 +795,9 @@ document.getElementById("freeBtn").onclick = () => {
   document.head.appendChild(tag);
   function tocar() { if (pronto) { player.playVideo(); som.hidden = false; marcar(true); } }
   function marcar(on) { som.setAttribute("aria-pressed", on ? "true" : "false"); som.setAttribute("aria-label", on ? "Música tocando. Toque para pausar" : "Música pausada. Toque para tocar"); }
-  document.getElementById("entrar").addEventListener("click", function () {
-    querTocar = true; tocar();
-    entrada.classList.add("saiu"); document.body.classList.remove("trancado");
-  });
+  function fechar() { entrada.classList.add("saiu"); document.body.classList.remove("trancado"); }
+  document.getElementById("entrar").addEventListener("click", function () { querTocar = true; tocar(); fechar(); });
+  document.getElementById("semMusica").addEventListener("click", function () { fechar(); if (pronto) { som.hidden = false; marcar(false); } else { querTocar = false; } });
   som.addEventListener("click", function () {
     if (!pronto) return;
     if (player.getPlayerState() === 1) { player.pauseVideo(); marcar(false); } else { player.playVideo(); marcar(true); }
